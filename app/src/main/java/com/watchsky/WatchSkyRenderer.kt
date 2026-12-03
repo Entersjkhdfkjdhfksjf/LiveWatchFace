@@ -25,6 +25,7 @@ import android.text.format.DateFormat
 import android.view.SurfaceHolder
 import androidx.core.graphics.PathParser
 import androidx.wear.watchface.ComplicationSlotsManager
+import androidx.wear.watchface.CanvasType
 import androidx.wear.watchface.DrawMode
 import androidx.wear.watchface.Renderer
 import androidx.wear.watchface.WatchState
@@ -104,7 +105,7 @@ class WatchSkyRenderer(
     surfaceHolder,
     styleRepository,
     watchState,
-    Renderer.CanvasType.HARDWARE,
+    CanvasType.HARDWARE,
     1000L,
     false,
 ) {
@@ -128,7 +129,7 @@ class WatchSkyRenderer(
     private var offX = 0f
     private var offY = 0f
 
-    override fun createSharedAssets(): SharedAssets = SharedAssets()
+    override suspend fun createSharedAssets(): SharedAssets = SharedAssets()
 
     override fun render(canvas: Canvas, bounds: Rect, zonedDateTime: ZonedDateTime, sharedAssets: SharedAssets) {
         val ambient = renderParameters.drawMode == DrawMode.AMBIENT
