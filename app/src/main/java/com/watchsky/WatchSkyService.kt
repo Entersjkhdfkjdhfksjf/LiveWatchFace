@@ -67,10 +67,12 @@ class WatchSkyService : WatchFaceService() {
         Opt("curved", R.string.opt_layout_curved, R.drawable.layout_curved),
     )
 
+    // The settings, kept so the renderer can read the user's choices by id
+    private var settings: List<UserStyleSetting> = emptyList()
+
     override fun createUserStyleSchema(): UserStyleSchema {
         val layers = listOf(WatchFaceLayer.BASE, WatchFaceLayer.COMPLICATIONS)
-        return UserStyleSchema(
-            listOf(
+        val all = listOf(
                 listSetting(Ids.LATITUDE, R.string.setting_latitude, R.string.setting_latitude_desc, null,
                     LAT_OPTIONS, layers),
                 listSetting(Ids.WEATHER, R.string.setting_weather, R.string.setting_weather_desc, R.drawable.weather_cloudy,
@@ -89,8 +91,9 @@ class WatchSkyService : WatchFaceService() {
                     R.drawable.dark_ground_setting, false, layers),
                 boolSetting(Ids.CX_AOD, R.string.setting_cx_aod, R.string.setting_cx_aod_desc,
                     R.drawable.aod_setting, true, layers),
-            )
         )
+        settings = all
+        return UserStyleSchema(all)
     }
 
     private fun icon(res: Int?): Icon? = res?.let { Icon.createWithResource(this, it) }
@@ -176,7 +179,7 @@ class WatchSkyService : WatchFaceService() {
         currentUserStyleRepository: CurrentUserStyleRepository,
     ): WatchFace {
         val renderer = WatchSkyRenderer(
-            this, surfaceHolder, currentUserStyleRepository, watchState, complicationSlotsManager,
+            this, surfaceHolder, currentUserStyleRepository, watchState, complicationSlotsManager, settings,
         )
         return WatchFace(WatchFaceType.DIGITAL, renderer).setTapListener(object : WatchFace.TapListener {
             override fun onTapEvent(tapType: Int, tapEvent: TapEvent, complicationSlot: ComplicationSlot?) {

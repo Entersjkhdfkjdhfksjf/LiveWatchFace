@@ -102,6 +102,7 @@ class WatchSkyRenderer(
     private val styleRepository: CurrentUserStyleRepository,
     watchState: WatchState,
     private val complications: ComplicationSlotsManager,
+    private val settings: List<UserStyleSetting>,
 ) : Renderer.CanvasRenderer2<WatchSkyRenderer.SharedAssets>(
     surfaceHolder,
     styleRepository,
@@ -122,9 +123,7 @@ class WatchSkyRenderer(
     private val clockThin: Typeface = Typeface.create(body, 100, false)
     private val fahrenheit = Locale.getDefault().country in setOf("US", "LR", "MM", "BS", "BZ", "KY", "PW")
     private val drawables = HashMap<Int, Drawable>()
-    private val settingsById by lazy {
-        styleRepository.schema.userStyleSettings.associateBy { String(it.id.value) }
-    }
+    private val settingsById by lazy { settings.associateBy { String(it.id.value) } }
 
     /** The current choice for a setting, by its id. Booleans come back as "true" or "false". */
     private fun UserStyle.choice(settingId: String): String? {
