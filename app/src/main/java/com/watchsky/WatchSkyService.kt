@@ -6,7 +6,7 @@ import android.graphics.drawable.Icon
 import android.view.SurfaceHolder
 import androidx.wear.watchface.CanvasComplicationFactory
 import androidx.wear.watchface.ComplicationSlot
-import androidx.wear.watchface.ComplicationSlotBounds
+import androidx.wear.watchface.complications.ComplicationSlotBounds
 import androidx.wear.watchface.ComplicationSlotsManager
 import androidx.wear.watchface.TapEvent
 import androidx.wear.watchface.WatchFace
@@ -122,16 +122,16 @@ class WatchSkyService : WatchFaceService() {
 
     private fun hiddenDrawable(): ComplicationDrawable = ComplicationDrawable(this).apply {
         val none = Color.TRANSPARENT
-        setBackgroundColorActive(none)
-        setBorderColorActive(none)
-        setTextColorActive(none)
-        setTitleColorActive(none)
-        setIconColorActive(none)
-        setBackgroundColorAmbient(none)
-        setBorderColorAmbient(none)
-        setTextColorAmbient(none)
-        setTitleColorAmbient(none)
-        setIconColorAmbient(none)
+        activeStyle.backgroundColor = none
+        activeStyle.borderColor = none
+        activeStyle.textColor = none
+        activeStyle.titleColor = none
+        activeStyle.iconColor = none
+        ambientStyle.backgroundColor = none
+        ambientStyle.borderColor = none
+        ambientStyle.textColor = none
+        ambientStyle.titleColor = none
+        ambientStyle.iconColor = none
     }
 
     private val hiddenFactory = CanvasComplicationFactory { watchState, listener ->

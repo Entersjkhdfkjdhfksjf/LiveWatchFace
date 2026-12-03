@@ -35,6 +35,7 @@ import androidx.wear.watchface.complications.data.RangedValueComplicationData
 import androidx.wear.watchface.complications.data.ShortTextComplicationData
 import androidx.wear.watchface.style.CurrentUserStyleRepository
 import androidx.wear.watchface.style.UserStyle
+import androidx.wear.watchface.style.UserStyleSetting
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -121,6 +122,17 @@ class WatchSkyRenderer(
     private val clockThin: Typeface = Typeface.create(body, 100, false)
     private val fahrenheit = Locale.getDefault().country in setOf("US", "LR", "MM", "BS", "BZ", "KY", "PW")
     private val drawables = HashMap<Int, Drawable>()
+    private val settingsById by lazy {
+        styleRepository.schema.userStyleSettings.associateBy { String(it.id.value) }
+    }
+
+    /** The current choice for a setting, by its id. Booleans come back as "true" or "false". */
+    private fun UserStyle.choice(settingId: String): String? {
+        val setting = settingsById[settingId] ?: return null
+        val option = this[setting] ?: return null
+        (option as? UserStyleSetting.BooleanUserStyleSetting.BooleanOption)?.let { return if (it.value) "true" else "false" }
+        return String(option.id.value)
+    }
     private val batteryIcon: Path by lazy { PathParser.createPathFromPathData(ICON_BATTERY) }
     private val stepsIcon: Path by lazy { PathParser.createPathFromPathData(ICON_STEPS) }
 
@@ -148,6 +160,7 @@ class WatchSkyRenderer(
 
         val now = zonedDateTime
         val ms = now.toInstant().toEpochMilli()
+        val instant = now.toInstant()
         val t = now.hour + now.minute / 60.0 + now.second / 3600.0
         val day = sunDay(now, lat)
         val sun = sunAt(t, day)
@@ -166,7 +179,7 @@ class WatchSkyRenderer(
         }
         drawBar(canvas, bar, now, ambient)
         if (!ambient || cxAod) {
-            if (curved) drawCurved(canvas, ms) else drawLongComplication(canvas, ms)
+            if (curved) drawCurved(canvas, instant) else drawLongComplication(canvas, instant)
         }
         drawClock(canvas, now, ambient)
         if (shadow) {
@@ -339,18 +352,19 @@ class WatchSkyRenderer(
     // -----------------------------------------------------------------------
 
     /** Single line: the next event's time under the date, then its title (drawn from the slot data). */
-    private fun drawLongComplication(c: Canvas, ms: Long) {
+    private fun drawLongComplication(c: Canvas, ms: java.time.Instant) {
         when (val d = complicationData(Slots.LONG)) {
             is LongTextComplicationData -> {
                 d.title?.getTextAt(context.resources, ms)?.let { text(c, it.toString(), 225f, 339f, 28f, 0.85f) }
                 text(c, d.text.getTextAt(context.resources, ms).toString(), 225f, 370f, 26f, 0.85f)
             }
             is ShortTextComplicationData -> text(c, d.text.getTextAt(context.resources, ms).toString(), 225f, 370f, 26f, 0.85f)
+            else -> Unit
         }
     }
 
     /** The curved pair (drawCurved in the demo): battery on the right, steps on the left, both on the sun's arc. */
-    private fun drawCurved(c: Canvas, ms: Long) {
+    private fun drawCurved(c: Canvas, ms: java.time.Instant) {
         // Right: battery as a ranged value. Track, fill, icon, then the figure.
         val batt = (complicationData(Slots.RIGHT) as? RangedValueComplicationData)
             ?.let { r -> ((r.value - r.min) / (r.max - r.min) * 100).roundToInt().coerceIn(0, 100) }
@@ -497,6 +511,3 @@ class WatchSkyRenderer(
     }
 }
 
-/** The current choice for a setting, by its id. */
-private fun UserStyle.choice(settingId: String): String? =
-    selectedOptions.entries.firstOrNull { it.key.id.value == settingId }?.value?.id?.value

@@ -36,5 +36,6 @@ dependencies {
     implementation("androidx.wear.watchface:watchface-complications-data:1.2.0")
     implementation("androidx.wear.watchface:watchface-complications-rendering:1.2.0")
     implementation("androidx.wear.watchface:watchface-editor:1.2.0")
+    implementation("androidx.wear.watchface:watchface-complications-data-source:1.2.0")
     implementation("androidx.core:core-ktx:1.13.1")
 }
