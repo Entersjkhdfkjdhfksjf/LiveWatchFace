@@ -60,27 +60,3 @@ jobs:
         with:
           files: app/build/outputs/apk/release/app-release.apk
 
-      # Diagnostics: list the Wear OS watch face library's real classes and signatures,
-      # then commit them to a 'diagnostics' branch so they can be read back.
-      - name: Dump watch face library API
-        if: always()
-        shell: bash
-        run: |
-          OUT=api-dump.txt; : > "$OUT"
-          JARS=()
-          while IFS= read -r aar; do
-            d=$(mktemp -d); unzip -q -o "$aar" classes.jar -d "$d" 2>/dev/null && JARS+=("$d/classes.jar")
-          done < <(find "$HOME/.gradle" -name "*.aar" | grep -i "androidx.wear.watchface")
-          for j in "${JARS[@]}"; do unzip -l "$j" | awk '{print $4}' | grep "\.class$"; done | sed 's/\.class$//; s#/#.#g' | sort -u > classes.txt
-          echo "classes found: $(wc -l < classes.txt)" >> "$OUT"
-          grep -E "SystemDataSources|ComplicationSlotBounds|DefaultComplicationDataSourcePolicy|TapEvent|TapType|CanvasComplicationFactory|WatchFace\$TapListener|^androidx\.wear\.watchface\.WatchFace$|ComplicationDrawable$|UserStyleSetting\$ListUserStyleSetting\$ListOption$|UserStyleSetting\$BooleanUserStyleSetting$|UserStyleSetting\$ListUserStyleSetting$|ComplicationSlot$|ComplicationSlot\$Companion$|CanvasType|DrawMode$" classes.txt > interesting.txt
-          cat interesting.txt >> "$OUT"
-          for j in "${JARS[@]}"; do CP="${CP:-}:$j"; done
-          while IFS= read -r cls; do
-            echo "=== $cls" >> "$OUT"
-            javap -cp "${CP#:}" -public "$cls" >> "$OUT" 2>&1 || echo "(javap failed)" >> "$OUT"
-          done < interesting.txt
-          mkdir -p diag && cp "$OUT" diag/api-dump.txt
-          git config user.name "WatchSky Build"; git config user.email "build@users.noreply.github.com"
-          git checkout --orphan diagnostics-tmp -q && git rm -rq --cached . >/dev/null 2>&1 || true
-          git add -f diag/api-dump.txt && git commit -qm "API dump" && git push -f -q origin HEAD:refs/heads/diagnostics && echo "diagnostics pushed"
