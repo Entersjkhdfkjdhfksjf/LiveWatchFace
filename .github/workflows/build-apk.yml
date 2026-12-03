@@ -34,7 +34,16 @@ jobs:
           gradle-version: 8.9
 
       - name: Build release APK
-        run: gradle :app:assembleRelease --stacktrace
+        id: build
+        run: gradle :app:assembleRelease --stacktrace 2>&1 | tee build.log
+
+      # Surface compiler errors as GitHub annotations so they are readable without log access
+      - name: Report compile errors
+        if: failure()
+        run: |
+          grep -E "^e: |What went wrong" -A2 build.log | sed -E 's/^e: file:\/\/[^ ]*\/(com\/watchsky\/[^ ]*)/\1/' | head -80 | while IFS= read -r line; do
+            echo "::error::$line"
+          done
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
