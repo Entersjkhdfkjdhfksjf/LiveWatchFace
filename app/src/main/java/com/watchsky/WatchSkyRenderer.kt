@@ -123,14 +123,17 @@ class WatchSkyRenderer(
     private val clockThin: Typeface = Typeface.create(body, 100, false)
     private val fahrenheit = Locale.getDefault().country in setOf("US", "LR", "MM", "BS", "BZ", "KY", "PW")
     private val drawables = HashMap<Int, Drawable>()
-    private val settingsById by lazy { settings.associateBy { String(it.id.value) } }
+    private val settingsById by lazy { settings.associateBy { idText(it.id.value) } }
+
+    /** Ids come back as strings or byte arrays depending on the type. */
+private fun idText(v: Any): String = if (v is ByteArray) String(v) else v.toString()
 
     /** The current choice for a setting, by its id. Booleans come back as "true" or "false". */
     private fun UserStyle.choice(settingId: String): String? {
         val setting = settingsById[settingId] ?: return null
         val option = this[setting] ?: return null
         (option as? UserStyleSetting.BooleanUserStyleSetting.BooleanOption)?.let { return if (it.value) "true" else "false" }
-        return String(option.id.value)
+        return idText(option.id.value)
     }
     private val batteryIcon: Path by lazy { PathParser.createPathFromPathData(ICON_BATTERY) }
     private val stepsIcon: Path by lazy { PathParser.createPathFromPathData(ICON_STEPS) }
