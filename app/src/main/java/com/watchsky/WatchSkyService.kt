@@ -9,22 +9,20 @@ import androidx.wear.watchface.ComplicationSlot
 import androidx.wear.watchface.complications.ComplicationSlotBounds
 import androidx.wear.watchface.ComplicationSlotsManager
 import androidx.wear.watchface.TapEvent
+import androidx.wear.watchface.TapType
 import androidx.wear.watchface.WatchFace
 import androidx.wear.watchface.WatchFaceService
 import androidx.wear.watchface.WatchFaceType
 import androidx.wear.watchface.WatchState
 import androidx.wear.watchface.complications.DefaultComplicationDataSourcePolicy
 import androidx.wear.watchface.complications.data.ComplicationType
-import androidx.wear.watchface.complications.datasource.SystemDataSources
+import androidx.wear.watchface.complications.SystemDataSources
 import androidx.wear.watchface.complications.rendering.CanvasComplicationDrawable
 import androidx.wear.watchface.complications.rendering.ComplicationDrawable
 import androidx.wear.watchface.style.CurrentUserStyleRepository
 import androidx.wear.watchface.style.UserStyleSchema
 import androidx.wear.watchface.style.UserStyleSetting
 import androidx.wear.watchface.style.WatchFaceLayer
-
-/** WatchFace.TapListener tap type for a completed tap (the documented value, 1). */
-private const val TAP_TYPE_TAP = 1
 
 /** One choice in a Customise list: its id, its name, and an optional preview icon. */
 internal class Opt(val id: String, val name: Int, val icon: Int? = null)
@@ -187,7 +185,7 @@ class WatchSkyService : WatchFaceService() {
         return WatchFace(WatchFaceType.DIGITAL, renderer).setTapListener(object : WatchFace.TapListener {
             override fun onTapEvent(tapType: Int, tapEvent: TapEvent, complicationSlot: ComplicationSlot?) {
                 // Taps on a complication are handled by the complication; the rest is the time or the date
-                if (tapType == TAP_TYPE_TAP && complicationSlot == null) {
+                if (tapType == TapType.UP && complicationSlot == null) {
                     renderer.onTap(tapEvent.xPos, tapEvent.yPos)
                 }
             }
