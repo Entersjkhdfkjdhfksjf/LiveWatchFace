@@ -23,6 +23,9 @@ import androidx.wear.watchface.style.UserStyleSchema
 import androidx.wear.watchface.style.UserStyleSetting
 import androidx.wear.watchface.style.WatchFaceLayer
 
+/** WatchFace.TapListener tap type for a completed tap (the documented value, 1). */
+private const val TAP_TYPE_TAP = 1
+
 /** One choice in a Customise list: its id, its name, and an optional preview icon. */
 internal class Opt(val id: String, val name: Int, val icon: Int? = null)
 
@@ -184,7 +187,7 @@ class WatchSkyService : WatchFaceService() {
         return WatchFace(WatchFaceType.DIGITAL, renderer).setTapListener(object : WatchFace.TapListener {
             override fun onTapEvent(tapType: Int, tapEvent: TapEvent, complicationSlot: ComplicationSlot?) {
                 // Taps on a complication are handled by the complication; the rest is the time or the date
-                if (tapType == WatchFace.TAP_TYPE_TAP && complicationSlot == null) {
+                if (tapType == TAP_TYPE_TAP && complicationSlot == null) {
                     renderer.onTap(tapEvent.xPos, tapEvent.yPos)
                 }
             }
