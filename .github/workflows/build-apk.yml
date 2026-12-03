@@ -61,14 +61,3 @@ jobs:
           files: app/build/outputs/apk/release/app-release.apk
 
 
-      - name: Dump manifest from the built APK
-        if: always()
-        shell: bash
-        run: |
-          AAPT2="$(ls -d $ANDROID_SDK_ROOT/build-tools/35.0.0)/aapt2"
-          mkdir -p diag
-          "$AAPT2" dump xmltree --file AndroidManifest.xml app/build/outputs/apk/release/app-release.apk > diag/manifest-dump.txt 2>&1 || true
-          "$AAPT2" dump badging app/build/outputs/apk/release/app-release.apk > diag/badging.txt 2>&1 || true
-          git config user.name "WatchSky Build"; git config user.email "build@users.noreply.github.com"
-          git checkout --orphan diagnostics-tmp -q; git rm -rq --cached . >/dev/null 2>&1 || true
-          git add -f diag && git commit -qm "Manifest dump" && git push -f -q origin HEAD:refs/heads/diagnostics && echo pushed-diag
