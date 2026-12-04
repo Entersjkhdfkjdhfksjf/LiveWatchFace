@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+
+    <UserConfigurations>
+        <ListConfiguration id="weather" displayName="@string/setting_weather" defaultValue="partly"
+            icon="@drawable/weather_cloudy">
+            <ListOption id="partly" displayName="@string/opt_weather_partly" />
+            <ListOption id="off" displayName="@string/opt_weather_off" />
+            <ListOption id="clear" displayName="@string/opt_weather_clear" />
+            <ListOption id="cloudy" displayName="@string/opt_weather_cloudy" />
+            <ListOption id="fog" displayName="@string/opt_weather_fog" />
+            <ListOption id="rain" displayName="@string/opt_weather_rain" />
+            <ListOption id="storm" displayName="@string/opt_weather_storm" />
+            <ListOption id="snow" displayName="@string/opt_weather_snow" />
+        </ListConfiguration>
+
+        <ListConfiguration id="moon" displayName="@string/setting_moon" defaultValue="live"
+            icon="@drawable/moon_live">
+            <ListOption id="live" displayName="@string/opt_moon_live" />
+            <ListOption id="new" displayName="@string/opt_moon_new" />
+            <ListOption id="waxing_crescent" displayName="@string/opt_moon_waxing_crescent" />
+            <ListOption id="first_quarter" displayName="@string/opt_moon_first_quarter" />
+            <ListOption id="waxing_gibbous" displayName="@string/opt_moon_waxing_gibbous" />
+            <ListOption id="full" displayName="@string/opt_moon_full" />
+            <ListOption id="waning_gibbous" displayName="@string/opt_moon_waning_gibbous" />
+            <ListOption id="last_quarter" displayName="@string/opt_moon_last_quarter" />
+            <ListOption id="waning_crescent" displayName="@string/opt_moon_waning_crescent" />
+        </ListConfiguration>
+
+        <ListConfiguration id="middle_bar" displayName="@string/setting_bar" defaultValue="seconds"
+            icon="@drawable/middle_bar_seconds">
+            <ListOption id="seconds" displayName="@string/opt_bar_seconds" />
+            <ListOption id="minutes" displayName="@string/opt_bar_minutes" />
+            <ListOption id="battery" displayName="@string/opt_bar_battery" />
+            <ListOption id="off" displayName="@string/opt_bar_off" />
+        </ListConfiguration>
+
+        <BooleanConfiguration id="show_date" displayName="@string/setting_show_date"
+            defaultValue="TRUE" icon="@drawable/date_setting" />
+
+        <BooleanConfiguration id="border_shadow" displayName="@string/setting_shadow"
+            defaultValue="FALSE" icon="@drawable/border_shadow_setting" />
+    </UserConfigurations>
+
+    <Scene backgroundColor="#ff000000">
+
+        <!-- Time: the digital clock; the sky, sun and stars are not ported yet -->
+        <PartText x="25" y="120" width="400" height="150">
+            <Text size="120" color="#ffffffff">[HOUR]:[MINUTE]</Text>
+        </PartText>
+
+        <!-- Date, shown by the Show date setting -->
+        <BooleanConfiguration id="show_date">
+            <PartText x="75" y="290" width="300" height="40">
+                <Text size="26" color="#ffe6e6e6">[MONTH_S] [DAY]</Text>
+            </PartText>
+        </BooleanConfiguration>
+
+        <!-- Weather, by the Weather setting -->
+        <ListConfiguration id="weather">
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/weather_cloudy" /></PartImage>
+            </ListOption>
+            <ListOption />
+            <ListOption />
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/weather_cloudy" /></PartImage>
+            </ListOption>
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/weather_fog" /></PartImage>
+            </ListOption>
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/weather_rain" /></PartImage>
+            </ListOption>
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/weather_storm" /></PartImage>
+            </ListOption>
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/weather_snow" /></PartImage>
+            </ListOption>
+        </ListConfiguration>
+
+        <!-- Moon phase, by the Moon phase setting -->
+        <ListConfiguration id="moon">
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_live" /></PartImage>
+            </ListOption>
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_new" /></PartImage>
+            </ListOption>
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_waxing_crescent" /></PartImage>
+            </ListOption>
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_first_quarter" /></PartImage>
+            </ListOption>
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_waxing_gibbous" /></PartImage>
+            </ListOption>
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_full" /></PartImage>
+            </ListOption>
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_waning_gibbous" /></PartImage>
+            </ListOption>
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_last_quarter" /></PartImage>
+            </ListOption>
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_waning_crescent" /></PartImage>
+            </ListOption>
+        </ListConfiguration>
+
+        <!-- Middle bar, by the Middle bar setting -->
+        <ListConfiguration id="middle_bar">
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/middle_bar_seconds" /></PartImage>
+            </ListOption>
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/middle_bar_minutes" /></PartImage>
+            </ListOption>
+            <ListOption>
+                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/middle_bar_battery" /></PartImage>
+            </ListOption>
+            <ListOption />
+        </ListConfiguration>
+
+        <!-- Border shadow, by the Border shadow setting -->
+        <BooleanConfiguration id="border_shadow">
+            <PartDraw x="0" y="0" width="450" height="450">
+                <Arc centerX="225" centerY="225" width="440" height="440" startAngle="0" endAngle="360">
+                    <Stroke width="20" color="#66000000" />
+                </Arc>
+            </PartDraw>
+        </BooleanConfiguration>
+
+    </Scene>
+</WatchFace>

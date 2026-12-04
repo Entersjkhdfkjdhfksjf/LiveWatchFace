@@ -1,4 +1,4 @@
-# WatchSky for Wear OS
+# WatchSky for Wear OS (WFF 5)
 
 A native port of the WatchSky web demo: the sky, sun, moon, stars, weather, middle bar,
 bottom complications, and the settings, all in the watch's own Customise menu.
@@ -56,11 +56,19 @@ Taps on the time open alarms; taps on the date open the calendar.
   the always-on preview toggle, pointer tilt, and the palette crossfade. On the watch, time is
   always the real time.
 
-## Verification status
+## Status: Watch Face Format 5
 
-The solar model was checked against known day lengths and noon altitudes. This project has
-**not yet been compiled or run on a device**, because the build machine used to write it had no
-Android SDK and no access to Google's Maven repository. Expect the first Android Studio build to
-show a small number of errors in the Watch Face library calls (import paths or parameter order
-for `ComplicationSlot`, `UserStyleSetting` and `TapEvent`). These are mechanical fixes against
-the `androidx.wear.watchface` 1.2.0 API.
+This folder is now a Watch Face Format bundle (`res/raw/watchface.xml`), which Wear OS requires for
+installing watch faces since January 2026. The earlier Jetpack Kotlin version is kept in the
+`watchsky-v1.4` release and git history.
+
+Ported: the time, the date, the weather, moon-phase and middle-bar choices, and border shadow,
+all in the Customise menu.
+
+Not yet ported (the Jetpack version had them): the sky gradient, sun path, stars, latitude,
+dark ground, the bottom complications, and the tap handlers. Those depend on the sun-position
+and complication code, which needs WFF features that are not yet verified against the reference.
+
+Verify before publishing: run the WFF and memory validator, and check that the face appears in the
+watch face picker. The `[HOUR]`, `[MINUTE]` and image element attributes were written from the
+WFF reference and need confirming with the validator.

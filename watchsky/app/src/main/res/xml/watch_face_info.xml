@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFaceInfo>
+    <Preview>@drawable/preview</Preview>
+    <Category>@string/app_name</Category>
+    <AvailableInRetail>false</AvailableInRetail>
+    <MultipleInstancesAllowed>false</MultipleInstancesAllowed>
+    <Editable>true</Editable>
+</WatchFaceInfo>

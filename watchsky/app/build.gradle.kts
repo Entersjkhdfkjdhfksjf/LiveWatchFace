@@ -1,18 +1,18 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
+// Watch Face Format bundle: resource-only, no Kotlin and no code.
 android {
     namespace = "com.watchsky"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.watchsky"
-        minSdk = 30            // Wear OS 3+; Galaxy Watch 7 ships Wear OS 5
-        targetSdk = 35
-        versionCode = 14
-        versionName = "1.4"
+        minSdk = 36                      // WFF 4 minimum; confirm the WFF 5 value
+        targetSdk = 36
+        versionCode = 20
+        versionName = "2.0"
     }
 
     buildTypes {
@@ -21,21 +21,4 @@ android {
             signingConfig = signingConfigs.getByName("debug")  // sideloadable without a keystore
         }
     }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-}
-
-dependencies {
-    implementation("androidx.wear.watchface:watchface:1.2.0")
-    implementation("androidx.wear.watchface:watchface-complications-data:1.2.0")
-    implementation("androidx.wear.watchface:watchface-complications-rendering:1.2.0")
-    implementation("androidx.wear.watchface:watchface-editor:1.2.0")
-    implementation("androidx.wear.watchface:watchface-complications-data-source:1.2.0")
-    implementation("androidx.core:core-ktx:1.13.1")
 }

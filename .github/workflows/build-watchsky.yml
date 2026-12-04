@@ -1,5 +1,6 @@
 name: Build WatchSky
 
+# WatchSky is a Watch Face Format (WFF 5) bundle: resources and XML only, no code.
 on:
   push:
     paths:
@@ -31,40 +32,42 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      # The Ubuntu runner ships the Android SDK; call its sdkmanager by full path.
       - name: Install SDK platform and build tools
         run: |
           SDKM="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKM" --licenses > /dev/null || true
-          "$SDKM" "platforms;android-35" "build-tools;35.0.0"
+          "$SDKM" "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Set up Gradle 8.9
+      - name: Set up Gradle 8.11.1
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
+          gradle-version: 8.11.1
 
-      - name: Build release APK
+      - name: Build release APK and AAB
         shell: bash
         run: |
           set -o pipefail
-          gradle :app:assembleRelease --stacktrace 2>&1 | tee build.log
+          gradle :app:assembleRelease :app:bundleRelease --stacktrace 2>&1 | tee build.log
 
-      # Surface compiler errors as GitHub annotations so they are readable without log access
-      - name: Report compile errors
+      - name: Report build errors
         if: failure()
         run: |
-          grep -E "^e: |What went wrong" -A2 build.log | sed -E 's/^e: file:\/\/[^ ]*\/(com\/watchsky\/[^ ]*)/\1/' | head -80 | while IFS= read -r line; do
+          grep -E "What went wrong|ERROR|error:" -A2 build.log | head -80 | while IFS= read -r line; do
             echo "::error::$line"
           done
 
-      - name: Upload APK
+      - name: Upload APK and AAB
         uses: actions/upload-artifact@v4
         with:
-          name: WatchSky-release-apk
-          path: watchsky/app/build/outputs/apk/release/app-release.apk
+          name: WatchSky-release
+          path: |
+            watchsky/app/build/outputs/apk/release/app-release.apk
+            watchsky/app/build/outputs/bundle/release/app-release.aab
 
       - name: Publish GitHub release for watchsky tags
         if: startsWith(github.ref, 'refs/tags/watchsky-v')
         uses: softprops/action-gh-release@v2
         with:
-          files: watchsky/app/build/outputs/apk/release/app-release.apk
+          files: |
+            watchsky/app/build/outputs/apk/release/app-release.apk
+            watchsky/app/build/outputs/bundle/release/app-release.aab

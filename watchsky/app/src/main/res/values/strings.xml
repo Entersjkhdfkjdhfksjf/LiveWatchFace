@@ -1,24 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">WatchSky</string>
-    <string name="setting_latitude">Latitude</string>
-    <string name="setting_latitude_desc">The latitude band you live in. The sky follows the sun through the seasons. Nothing leaves the watch.</string>
     <string name="setting_weather">Weather</string>
     <string name="setting_weather_desc">Shows the temperature and tints the sky for the weather.</string>
     <string name="setting_moon">Moon phase</string>
     <string name="setting_moon_desc">The moon\'s phase at night. Live follows the real moon.</string>
     <string name="setting_bar">Middle bar</string>
     <string name="setting_bar_desc">The line along the horizon: seconds, minutes or battery.</string>
-    <string name="setting_layout">Bottom complication</string>
-    <string name="setting_layout_desc">One long complication under the date, or a curved pair on the sun\'s arc.</string>
     <string name="setting_show_date">Show date</string>
     <string name="setting_show_date_desc">Shows the day and date. Tap it to open your calendar.</string>
     <string name="setting_shadow">Border shadow</string>
     <string name="setting_shadow_desc">Darkens the edge of the watch face.</string>
-    <string name="setting_dark_ground">Dark ground</string>
-    <string name="setting_dark_ground_desc">Fades the sky to black below the horizon.</string>
-    <string name="setting_cx_aod">Complications in always-on</string>
-    <string name="setting_cx_aod_desc">Keeps the bottom complications visible in always-on mode.</string>
     <string name="opt_weather_partly">Partly cloudy</string>
     <string name="opt_weather_off">Off</string>
     <string name="opt_weather_clear">Clear</string>
@@ -42,29 +34,4 @@
     <string name="opt_bar_off">Off</string>
     <string name="opt_layout_long">Single line</string>
     <string name="opt_layout_curved">Curved pair</string>
-    <string name="opt_lat_40">40° N · Madrid, New York, Beijing</string>
-    <string name="opt_lat_70">70° N · Tromsø, Murmansk</string>
-    <string name="opt_lat_65">65° N · Reykjavík, Fairbanks</string>
-    <string name="opt_lat_60">60° N · Oslo, Helsinki, Anchorage</string>
-    <string name="opt_lat_55">55° N · Copenhagen, Moscow, Edinburgh</string>
-    <string name="opt_lat_50">50° N · London, Prague, Vancouver</string>
-    <string name="opt_lat_45">45° N · Milan, Montreal, Minneapolis</string>
-    <string name="opt_lat_35">35° N · Tokyo, Tehran, Los Angeles</string>
-    <string name="opt_lat_30">30° N · Cairo, Houston, New Delhi</string>
-    <string name="opt_lat_25">25° N · Miami, Taipei, Riyadh</string>
-    <string name="opt_lat_20">20° N · Mexico City, Mumbai, Hanoi</string>
-    <string name="opt_lat_15">15° N · Manila, Dakar, Guatemala City</string>
-    <string name="opt_lat_10">10° N · Caracas, Panama City</string>
-    <string name="opt_lat_5">5° N · Bogotá, Lagos, Colombo</string>
-    <string name="opt_lat_0">0° · Quito, Singapore, Nairobi</string>
-    <string name="opt_lat_m5">5° S · Jakarta, Kinshasa, Manaus</string>
-    <string name="opt_lat_m10">10° S · Lima, Recife, Luanda</string>
-    <string name="opt_lat_m15">15° S · Brasília, La Paz, Lusaka</string>
-    <string name="opt_lat_m20">20° S · Belo Horizonte, Harare</string>
-    <string name="opt_lat_m25">25° S · São Paulo, Johannesburg, Asunción</string>
-    <string name="opt_lat_m30">30° S · Porto Alegre, Durban, Perth</string>
-    <string name="opt_lat_m35">35° S · Buenos Aires, Cape Town, Sydney</string>
-    <string name="opt_lat_m40">40° S · Melbourne, Wellington</string>
-    <string name="opt_lat_m45">45° S · Christchurch, Hobart</string>
-    <string name="opt_lat_m50">50° S · Río Gallegos, Stanley</string>
 </resources>
