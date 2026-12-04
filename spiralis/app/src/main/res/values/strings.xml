@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spiralis</string>
+    <string name="set_color">Color</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_violet">Violet</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_golden">Golden</string>
+    <string name="color_green">Green</string>
+    <string name="color_moonstone">Moonstone</string>
+    <string name="color_indigo">Indigo</string>
+    <string name="color_lemongrass">Lemongrass</string>
+    <string name="color_peony">Peony</string>
+    <string name="color_ember">Ember</string>
+    <string name="color_tangerine">Tangerine</string>
+    <string name="color_monochrome">Monochrome</string>
+    <string name="set_numerals">Numerals</string>
+    <string name="numerals_all">All</string>
+    <string name="numerals_none">None</string>
+    <string name="set_seconds">Seconds hand</string>
+</resources>

@@ -1,0 +1,73 @@
+name: Build Spiralis
+
+# Spiralis is a Watch Face Format (WFF 5) bundle: resources and XML only, no code.
+on:
+  push:
+    paths:
+      - "spiralis/**"
+      - ".github/workflows/build-spiralis.yml"
+    tags:
+      - "spiralis-v*"
+  pull_request:
+    paths:
+      - "spiralis/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to publish releases from version tags
+
+defaults:
+  run:
+    working-directory: spiralis
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install SDK platform and build tools
+        run: |
+          SDKM="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Set up Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+
+      - name: Build release APK and AAB
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle :app:assembleRelease :app:bundleRelease --stacktrace 2>&1 | tee build.log
+
+      - name: Report build errors
+        if: failure()
+        run: |
+          grep -E "^e: |What went wrong|ERROR|error:" -A2 build.log | head -80 | while IFS= read -r line; do
+            echo "::error::$line"
+          done
+
+      - name: Upload APK and AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: Spiralis-release
+          path: |
+            spiralis/app/build/outputs/apk/release/app-release.apk
+            spiralis/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Publish GitHub release for spiralis tags
+        if: startsWith(github.ref, 'refs/tags/spiralis-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            spiralis/app/build/outputs/apk/release/app-release.apk
+            spiralis/app/build/outputs/bundle/release/app-release.aab

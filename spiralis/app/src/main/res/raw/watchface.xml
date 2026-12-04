@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+
+    <UserConfigurations>
+        <ColorConfiguration id="palette" displayName="@string/set_color" defaultValue="0">
+            <ColorOption displayName="@string/color_orange" colors="#FDC799,#EEB98C,#633F1C,#DCD794" />
+            <ColorOption displayName="@string/color_violet" colors="#E9DDFF,#D0BCFF,#4D3D76,#FFB77A" />
+            <ColorOption displayName="@string/color_purple" colors="#E4C2FF,#CE96FE,#602C8D,#FF959E" />
+            <ColorOption displayName="@string/color_blue" colors="#94D7FF,#60C9FF,#004C69,#9D9FFF" />
+            <ColorOption displayName="@string/color_golden" colors="#FFDEA0,#F3BF48,#5C4300,#FFB599" />
+            <ColorOption displayName="@string/color_green" colors="#B7EDE2,#A9DFD4,#194F47,#A9DCF0" />
+            <ColorOption displayName="@string/color_moonstone" colors="#DCE3EE,#B9C8DA,#3C4855,#FDBF8B" />
+            <ColorOption displayName="@string/color_indigo" colors="#D6E3FF,#A9C7FF,#00468B,#FFA7CA" />
+            <ColorOption displayName="@string/color_lemongrass" colors="#E7E79F,#CBCC58,#48490C,#B5B6F6" />
+            <ColorOption displayName="@string/color_peony" colors="#FFD9E5,#FFB0CF,#762D4F,#D5BCF8" />
+            <ColorOption displayName="@string/color_ember" colors="#FFDAD5,#FFB4A8,#7F2A1F,#FFB86E" />
+            <ColorOption displayName="@string/color_tangerine" colors="#FFB599,#FF8C5C,#7F2B00,#DCD794" />
+            <ColorOption displayName="@string/color_monochrome" colors="#E2E2E2,#D4D4D4,#454747,#D4D4D5" />
+        </ColorConfiguration>
+
+        <ListConfiguration id="numerals" displayName="@string/set_numerals" defaultValue="0">
+            <ListOption displayName="@string/numerals_all" />
+            <ListOption displayName="@string/numerals_none" />
+        </ListConfiguration>
+
+        <BooleanConfiguration id="seconds" displayName="@string/set_seconds" defaultValue="FALSE" />
+    </UserConfigurations>
+
+    <Scene backgroundColor="#ff000000">
+
+        <!-- Numerals, shown or hidden by the Numerals setting -->
+        <ListConfiguration id="numerals">
+            <ListOption>
+                <PartText x="298" y="50" width="40" height="30">
+                    <Text size="21" color="#ff938f99">1</Text>
+                </PartText>
+                <PartText x="365" y="118" width="40" height="30">
+                    <Text size="21" color="#ff938f99">2</Text>
+                </PartText>
+                <PartText x="390" y="210" width="40" height="30">
+                    <Text size="21" color="#ff938f99">3</Text>
+                </PartText>
+                <PartText x="365" y="302" width="40" height="30">
+                    <Text size="21" color="#ff938f99">4</Text>
+                </PartText>
+                <PartText x="298" y="370" width="40" height="30">
+                    <Text size="21" color="#ff938f99">5</Text>
+                </PartText>
+                <PartText x="205" y="395" width="40" height="30">
+                    <Text size="21" color="#ff938f99">6</Text>
+                </PartText>
+                <PartText x="112" y="370" width="40" height="30">
+                    <Text size="21" color="#ff938f99">7</Text>
+                </PartText>
+                <PartText x="45" y="303" width="40" height="30">
+                    <Text size="21" color="#ff938f99">8</Text>
+                </PartText>
+                <PartText x="20" y="210" width="40" height="30">
+                    <Text size="21" color="#ff938f99">9</Text>
+                </PartText>
+                <PartText x="45" y="118" width="40" height="30">
+                    <Text size="21" color="#ff938f99">10</Text>
+                </PartText>
+                <PartText x="112" y="50" width="40" height="30">
+                    <Text size="21" color="#ff938f99">11</Text>
+                </PartText>
+                <PartText x="205" y="25" width="40" height="30">
+                    <Text size="21" color="#ff938f99">12</Text>
+                </PartText>
+            </ListOption>
+            <ListOption />
+        </ListConfiguration>
+
+        <!-- Battery ring track, top right (demo 285°–345° → WFF 15°–75°) -->
+        <PartDraw x="0" y="0" width="450" height="450">
+            <Arc centerX="225" centerY="225" width="416" height="416"
+                 startAngle="15" endAngle="75">
+                <Stroke width="5" color="[CONFIGURATION.palette.2]" />
+            </Arc>
+        </PartDraw>
+
+        <!-- Weather ring track, left (demo 25°–335° on the ring at 195°) -->
+        <PartDraw x="0" y="0" width="450" height="450">
+            <Arc centerX="186" centerY="369" width="88" height="88"
+                 startAngle="115" endAngle="65">
+                <Stroke width="5" color="[CONFIGURATION.palette.2]" />
+            </Arc>
+        </PartDraw>
+
+        <!-- Center dot -->
+        <PartDraw x="0" y="0" width="450" height="450">
+            <Arc centerX="225" centerY="225" width="6" height="6" startAngle="0" endAngle="360">
+                <Stroke width="6" color="[CONFIGURATION.palette.1]" />
+            </Arc>
+        </PartDraw>
+
+        <!-- Seconds hand, shown when the Seconds setting is on -->
+        <Expression name="show_seconds"><![CDATA[[CONFIGURATION.seconds] == "TRUE"]]></Expression>
+
+    </Scene>
+</WatchFace>

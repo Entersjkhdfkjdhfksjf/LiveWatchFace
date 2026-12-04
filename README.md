@@ -1,66 +1,15 @@
-# WatchSky for Wear OS
+# LiveWatchFace
 
-A native port of the WatchSky web demo: the sky, sun, moon, stars, weather, middle bar,
-bottom complications, and the settings, all in the watch's own Customise menu.
+Two Wear OS watch faces, each in its own folder with its own Gradle project and workflow.
 
-## Build the APK
+| Folder | Face | Format | Workflow | Release tag |
+|---|---|---|---|---|
+| `watchsky/` | WatchSky | Jetpack Kotlin (legacy) | `build-watchsky.yml` | `watchsky-v*` |
+| `spiralis/` | Spiralis | Watch Face Format 5 (XML) | `build-spiralis.yml` | `spiralis-v*` |
 
-1. Install **Android Studio** (Ladybug or newer). It includes the SDK and JDK 17.
-2. File → Open → select this `WatchSky-WearOS` folder. Let Gradle sync. Android Studio
-   creates the Gradle wrapper on first sync.
-3. Build → Build Bundle(s) / APK(s) → Build APK(s).
-   The debug APK lands at `app/build/outputs/apk/debug/app-debug.apk`.
+Each workflow runs only when its own folder changes. Releases are published when you push a
+matching tag, for example `git tag spiralis-v2.0 && git push origin spiralis-v2.0`.
 
-Or from a terminal, once the project is open once: `./gradlew assembleDebug`
-
-## Install on the Galaxy Watch 7
-
-1. On the watch: Settings → About watch → Software → tap **Software version** repeatedly
-   until developer mode is on. Then Settings → Developer options → turn on **ADB debugging**
-   and **Debug over Wi-Fi**. Note the watch's IP and port.
-2. On the computer (same Wi-Fi): `adb connect <watch-ip>:<port>`
-3. `adb install -r app-debug.apk`
-4. On the watch: long-press the current face → **Customise** (or the edit button) → pick
-   **WatchSky** from the faces list, or add it from the face picker. Its settings appear
-   under Customise.
-
-## Customise menu (all on the watch)
-
-| Setting | Options |
-|---|---|
-| Latitude | 25 bands, 70° N to 50° S, with the demo's city labels. Default 40° N |
-| Weather | Partly cloudy (default), Off, Clear, Cloudy, Fog, Rain, Thunderstorm, Snow |
-| Moon phase | Live (default), or any of the eight fixed phases |
-| Middle bar | Seconds (default), Minutes, Battery, Off |
-| Bottom complication | Single line (default), Curved pair |
-| Show date | On |
-| Border shadow | Off |
-| Dark ground | Off |
-| Complications in always-on | On |
-
-Taps on the time open alarms; taps on the date open the calendar.
-
-## What is different from the web demo
-
-- **Weather** follows the condition you pick, as the demo does. The temperatures (24, 21, 17…)
-  are the demo's sample readings. To use real weather, replace `weatherOf()` in `Sky.kt` with
-  a value from a weather complication.
-- **Bottom complication** shows real data from the system's next-event provider (single line),
-  the battery and step-count providers (curved pair). The demo used sample calendar events.
-- **Curved pair** is drawn by the app, so it works on Wear OS 5 as well as 7. The demo labelled
-  it Wear OS 7 only.
-- **Fonts.** The demo's Inter Tight and Google Sans Flex aren't in the zip, so the face uses the
-  system sans-serif (light for the time, thin in always-on). Drop the font files into `res/font`
-  and point `Typeface.create` at them to match the demo exactly.
-- **Web-only controls** are not on the watch: the time slider, play-a-day, moment buttons,
-  the always-on preview toggle, pointer tilt, and the palette crossfade. On the watch, time is
-  always the real time.
-
-## Verification status
-
-The solar model was checked against known day lengths and noon altitudes. This project has
-**not yet been compiled or run on a device**, because the build machine used to write it had no
-Android SDK and no access to Google's Maven repository. Expect the first Android Studio build to
-show a small number of errors in the Watch Face library calls (import paths or parameter order
-for `ComplicationSlot`, `UserStyleSetting` and `TapEvent`). These are mechanical fixes against
-the `androidx.wear.watchface` 1.2.0 API.
+Note: since January 2026, Wear OS requires the Watch Face Format for installing watch faces.
+WatchSky is still a Jetpack Kotlin face, so it needs to be ported to WFF before it will install
+on current devices. See `watchsky/README.md`.
