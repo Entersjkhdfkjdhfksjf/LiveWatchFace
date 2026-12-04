@@ -31,7 +31,7 @@ android {
         applicationId = "com.aarav.spiralis"
         minSdk = 33                      // WFF 1 minimum (Wear OS 4)
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.2"
+        versionCode = 4
+        versionName = "2.3"
     }
 }

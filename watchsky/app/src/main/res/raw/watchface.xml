@@ -46,92 +46,112 @@
 
         <!-- Time: the digital clock; the sky, sun and stars are not ported yet -->
         <PartText x="25" y="120" width="400" height="150">
-            <Text size="120" color="#ffffffff">[HOUR]:[MINUTE]</Text>
+            <Text><Font family="sans-serif" size="120" color="#ffffffff">[HOUR]:[MINUTE]</Font></Text>
         </PartText>
 
         <!-- Date, shown by the Show date setting -->
         <BooleanConfiguration id="show_date">
-            <PartText x="75" y="290" width="300" height="40">
-                <Text size="26" color="#ffe6e6e6">[MONTH_S] [DAY]</Text>
+            <BooleanOption id="TRUE">
+                <Group name="content" x="0" y="0" width="450" height="450">
+                    <PartText x="75" y="290" width="300" height="40">
+                <Text><Font family="sans-serif" size="26" color="#ffe6e6e6">[MONTH_S] [DAY]</Font></Text>
             </PartText>
+                </Group>
+            </BooleanOption>
+            <BooleanOption id="FALSE">
+                <Group name="empty_FALSE" x="0" y="0" width="450" height="450" />
+            </BooleanOption>
         </BooleanConfiguration>
 
         <!-- Weather, by the Weather setting -->
         <ListConfiguration id="weather">
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/weather_cloudy" /></PartImage>
+            <ListOption id="partly">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/weather_cloudy" /></PartImage>
             </ListOption>
-            <ListOption />
-            <ListOption />
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/weather_cloudy" /></PartImage>
+            <ListOption id="storm">
+                <Group name="empty_storm" x="0" y="0" width="450" height="450" />
             </ListOption>
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/weather_fog" /></PartImage>
+            <ListOption id="snow">
+                <Group name="empty_snow" x="0" y="0" width="450" height="450" />
             </ListOption>
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/weather_rain" /></PartImage>
+            <ListOption id="off">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/weather_cloudy" /></PartImage>
             </ListOption>
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/weather_storm" /></PartImage>
+            <ListOption id="clear">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/weather_fog" /></PartImage>
             </ListOption>
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/weather_snow" /></PartImage>
+            <ListOption id="cloudy">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/weather_rain" /></PartImage>
+            </ListOption>
+            <ListOption id="fog">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/weather_storm" /></PartImage>
+            </ListOption>
+            <ListOption id="rain">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/weather_snow" /></PartImage>
             </ListOption>
         </ListConfiguration>
 
         <!-- Moon phase, by the Moon phase setting -->
         <ListConfiguration id="moon">
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_live" /></PartImage>
+            <ListOption id="live">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_live" /></PartImage>
             </ListOption>
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_new" /></PartImage>
+            <ListOption id="new">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_new" /></PartImage>
             </ListOption>
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_waxing_crescent" /></PartImage>
+            <ListOption id="waxing_crescent">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_waxing_crescent" /></PartImage>
             </ListOption>
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_first_quarter" /></PartImage>
+            <ListOption id="first_quarter">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_first_quarter" /></PartImage>
             </ListOption>
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_waxing_gibbous" /></PartImage>
+            <ListOption id="waxing_gibbous">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_waxing_gibbous" /></PartImage>
             </ListOption>
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_full" /></PartImage>
+            <ListOption id="full">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_full" /></PartImage>
             </ListOption>
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_waning_gibbous" /></PartImage>
+            <ListOption id="waning_gibbous">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_waning_gibbous" /></PartImage>
             </ListOption>
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_last_quarter" /></PartImage>
+            <ListOption id="last_quarter">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_last_quarter" /></PartImage>
             </ListOption>
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/moon_waning_crescent" /></PartImage>
+            <ListOption id="waning_crescent">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_waning_crescent" /></PartImage>
             </ListOption>
         </ListConfiguration>
 
         <!-- Middle bar, by the Middle bar setting -->
         <ListConfiguration id="middle_bar">
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/middle_bar_seconds" /></PartImage>
+            <ListOption id="seconds">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/middle_bar_seconds" /></PartImage>
             </ListOption>
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/middle_bar_minutes" /></PartImage>
+            <ListOption id="minutes">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/middle_bar_minutes" /></PartImage>
             </ListOption>
-            <ListOption>
-                <PartImage x="0" y="0" width="450" height="450"><Image src="@drawable/middle_bar_battery" /></PartImage>
+            <ListOption id="battery">
+                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/middle_bar_battery" /></PartImage>
             </ListOption>
-            <ListOption />
+            <ListOption id="off">
+                <Group name="empty_off" x="0" y="0" width="450" height="450" />
+            </ListOption>
         </ListConfiguration>
 
         <!-- Border shadow, by the Border shadow setting -->
         <BooleanConfiguration id="border_shadow">
-            <PartDraw x="0" y="0" width="450" height="450">
+            <BooleanOption id="TRUE">
+                <Group name="content" x="0" y="0" width="450" height="450">
+                    <PartDraw x="0" y="0" width="450" height="450">
                 <Arc centerX="225" centerY="225" width="440" height="440" startAngle="0" endAngle="360">
-                    <Stroke width="20" color="#66000000" />
+                    <Stroke thickness="20" color="#66000000" />
                 </Arc>
             </PartDraw>
+                </Group>
+            </BooleanOption>
+            <BooleanOption id="FALSE">
+                <Group name="empty_FALSE" x="0" y="0" width="450" height="450" />
+            </BooleanOption>
         </BooleanConfiguration>
 
     </Scene>

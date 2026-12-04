@@ -55,6 +55,10 @@ jobs:
             echo "::warning::No release keystore secret; signing with the debug key (updates will not install over this build)"
           fi
 
+      - name: Validate watch face XML (WFF 1)
+        run: |
+          java -jar "$GITHUB_WORKSPACE/tools/wff-validator.jar" 1 app/src/main/res/raw/watchface.xml
+
       - name: Build release APK and AAB
         shell: bash
         run: |

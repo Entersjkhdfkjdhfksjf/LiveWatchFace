@@ -23,8 +23,8 @@ android {
         applicationId = "com.aarav.watchsky"
         minSdk = 33                      // WFF 1 minimum (Wear OS 4)
         targetSdk = 36
-        versionCode = 21
-        versionName = "2.2"
+        versionCode = 22
+        versionName = "2.3"
     }
 
     buildTypes {
