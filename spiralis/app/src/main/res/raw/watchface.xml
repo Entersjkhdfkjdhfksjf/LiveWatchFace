@@ -94,8 +94,5 @@
             </Arc>
         </PartDraw>
 
-        <!-- Seconds hand, shown when the Seconds setting is on -->
-        <Expression name="show_seconds"><![CDATA[[CONFIGURATION.seconds] == "TRUE"]]></Expression>
-
     </Scene>
 </WatchFace>

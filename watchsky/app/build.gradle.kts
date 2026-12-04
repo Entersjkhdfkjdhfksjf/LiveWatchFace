@@ -4,12 +4,12 @@ plugins {
 
 // Watch Face Format bundle: resource-only, no Kotlin and no code.
 android {
-    namespace = "com.watchsky"
+    namespace = "com.aarav.watchsky"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.watchsky"
-        minSdk = 36                      // WFF 4 minimum; confirm the WFF 5 value
+        applicationId = "com.aarav.watchsky"
+        minSdk = 33                      // WFF 1 minimum (Wear OS 4)
         targetSdk = 36
         versionCode = 20
         versionName = "2.0"

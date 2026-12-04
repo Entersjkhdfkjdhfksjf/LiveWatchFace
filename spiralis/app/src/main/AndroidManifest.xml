@@ -9,9 +9,9 @@
 
         <property
             android:name="com.google.wear.watchface.format.version"
-            android:value="5" />
+            android:value="1" />
         <property
             android:name="com.google.wear.watchface.format.publisher"
-            android:value="manual-2.0" />
+            android:value="manual-2.1" />
     </application>
 </manifest>
