@@ -44,113 +44,451 @@
 
     <Scene backgroundColor="#ff000000">
 
-        <!-- Time: the digital clock; the sky, sun and stars are not ported yet -->
-        <PartText x="25" y="120" width="400" height="150">
-            <Text><Font family="sans-serif" size="120" color="#ffffffff">[HOUR_1_12]:[MINUTE_Z]</Font></Text>
-        </PartText>
+        <!-- =================================================================== -->
+        <!-- 1. LIVING SKY (Night -> Dawn -> Day -> Dusk, hidden in Ambient)     -->
+        <!-- =================================================================== -->
+        <Group name="sky_layer" x="0" y="0" width="450" height="266">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
 
-        <!-- Date, shown by the Show date setting -->
+            <!-- Base night sky gradient -->
+            <PartDraw x="0" y="0" width="450" height="266">
+                <Rectangle x="0" y="0" width="450" height="266">
+                    <Fill color="#ff050a18">
+                        <LinearGradient startX="225" startY="0" endX="225" endY="266"
+                            colors="#ff050a18 #ff0e1c38 #ff1c3059"
+                            positions="0.0 0.55 1.0" />
+                    </Fill>
+                </Rectangle>
+            </PartDraw>
+
+            <!-- Dawn / sunrise warm horizon glow (peaks around 06:00) -->
+            <PartDraw x="0" y="0" width="450" height="266" alpha="0">
+                <Transform target="alpha"
+                    value="(([HOUR_0_23] + ([MINUTE] / 60.0)) &gt;= 4.5 &amp;&amp; ([HOUR_0_23] + ([MINUTE] / 60.0)) &lt;= 7.5) ? (255 * (1.0 - (([HOUR_0_23] + ([MINUTE] / 60.0) - 6.0) &lt; 0 ? (6.0 - ([HOUR_0_23] + ([MINUTE] / 60.0))) : (([HOUR_0_23] + ([MINUTE] / 60.0)) - 6.0)) / 1.5)) : 0" />
+                <Rectangle x="0" y="0" width="450" height="266">
+                    <Fill color="#ff2b3a67">
+                        <LinearGradient startX="225" startY="0" endX="225" endY="266"
+                            colors="#ff1b2a54 #ff7f4f72 #fff59e6c"
+                            positions="0.0 0.55 1.0" />
+                    </Fill>
+                </Rectangle>
+            </PartDraw>
+
+            <!-- Daytime sky gradient (fades in 06:00-07:30, full 07:30-16:30, fades out 16:30-18:00) -->
+            <PartDraw x="0" y="0" width="450" height="266" alpha="0">
+                <Transform target="alpha"
+                    value="(([HOUR_0_23] + ([MINUTE] / 60.0)) &gt;= 7.5 &amp;&amp; ([HOUR_0_23] + ([MINUTE] / 60.0)) &lt;= 16.5) ? 255 : ((([HOUR_0_23] + ([MINUTE] / 60.0)) &gt; 6.0 &amp;&amp; ([HOUR_0_23] + ([MINUTE] / 60.0)) &lt; 7.5) ? (255 * (([HOUR_0_23] + ([MINUTE] / 60.0) - 6.0) / 1.5)) : ((([HOUR_0_23] + ([MINUTE] / 60.0)) &gt; 16.5 &amp;&amp; ([HOUR_0_23] + ([MINUTE] / 60.0)) &lt; 18.0) ? (255 * ((18.0 - ([HOUR_0_23] + ([MINUTE] / 60.0))) / 1.5)) : 0))" />
+                <Rectangle x="0" y="0" width="450" height="266">
+                    <Fill color="#ff104e8b">
+                        <LinearGradient startX="225" startY="0" endX="225" endY="266"
+                            colors="#ff0f4c81 #ff2c82c9 #ff87ceeb"
+                            positions="0.0 0.55 1.0" />
+                    </Fill>
+                </Rectangle>
+            </PartDraw>
+
+            <!-- Dusk / sunset warm horizon glow (peaks around 18:00) -->
+            <PartDraw x="0" y="0" width="450" height="266" alpha="0">
+                <Transform target="alpha"
+                    value="(([HOUR_0_23] + ([MINUTE] / 60.0)) &gt;= 16.5 &amp;&amp; ([HOUR_0_23] + ([MINUTE] / 60.0)) &lt;= 19.5) ? (255 * (1.0 - (([HOUR_0_23] + ([MINUTE] / 60.0) - 18.0) &lt; 0 ? (18.0 - ([HOUR_0_23] + ([MINUTE] / 60.0))) : (([HOUR_0_23] + ([MINUTE] / 60.0)) - 18.0)) / 1.5)) : 0" />
+                <Rectangle x="0" y="0" width="450" height="266">
+                    <Fill color="#ff24295c">
+                        <LinearGradient startX="225" startY="0" endX="225" endY="266"
+                            colors="#ff1d2452 #ff9b4560 #fff0834a"
+                            positions="0.0 0.55 1.0" />
+                    </Fill>
+                </Rectangle>
+            </PartDraw>
+
+            <!-- =============================================================== -->
+            <!-- 2. STARFIELD (fades in at dusk, shines all night, fades at dawn)-->
+            <!-- =============================================================== -->
+            <Group name="starfield" x="0" y="0" width="450" height="266" alpha="0">
+                <Transform target="alpha"
+                    value="(([HOUR_0_23] + ([MINUTE] / 60.0)) &lt;= 5.5 || ([HOUR_0_23] + ([MINUTE] / 60.0)) &gt;= 19.0) ? 255 : ((([HOUR_0_23] + ([MINUTE] / 60.0)) &gt; 5.5 &amp;&amp; ([HOUR_0_23] + ([MINUTE] / 60.0)) &lt; 6.5) ? (255 * (6.5 - ([HOUR_0_23] + ([MINUTE] / 60.0)))) : ((([HOUR_0_23] + ([MINUTE] / 60.0)) &gt; 18.0 &amp;&amp; ([HOUR_0_23] + ([MINUTE] / 60.0)) &lt; 19.0) ? (255 * (([HOUR_0_23] + ([MINUTE] / 60.0)) - 18.0)) : 0))" />
+
+                <!-- Steady bright & medium stars -->
+                <PartDraw x="0" y="0" width="450" height="266">
+                    <Ellipse x="218" y="24" width="3" height="3"><Fill color="#eeffffff" /></Ellipse>
+                    <Ellipse x="158" y="38" width="2" height="2"><Fill color="#ccddeeff" /></Ellipse>
+                    <Ellipse x="288" y="36" width="3" height="3"><Fill color="#eeffffe8" /></Ellipse>
+                    <Ellipse x="114" y="64" width="3" height="3"><Fill color="#ddffffff" /></Ellipse>
+                    <Ellipse x="332" y="62" width="2" height="2"><Fill color="#bbffffff" /></Ellipse>
+                    <Ellipse x="82" y="102" width="3" height="3"><Fill color="#ccddeeff" /></Ellipse>
+                    <Ellipse x="368" y="98" width="3" height="3"><Fill color="#ddffffff" /></Ellipse>
+                    <Ellipse x="54" y="148" width="2" height="2"><Fill color="#aaffffff" /></Ellipse>
+                    <Ellipse x="394" y="142" width="2" height="2"><Fill color="#aaffffff" /></Ellipse>
+                    <Ellipse x="42" y="196" width="2" height="2"><Fill color="#88ffffff" /></Ellipse>
+                    <Ellipse x="406" y="192" width="2" height="2"><Fill color="#88ffffff" /></Ellipse>
+                    <Ellipse x="184" y="66" width="2" height="2"><Fill color="#bbffffff" /></Ellipse>
+                    <Ellipse x="256" y="72" width="2" height="2"><Fill color="#bbddeeff" /></Ellipse>
+                    <Ellipse x="134" y="108" width="2" height="2"><Fill color="#99ffffff" /></Ellipse>
+                    <Ellipse x="316" y="106" width="2" height="2"><Fill color="#99ffffff" /></Ellipse>
+                    <Ellipse x="74" y="228" width="2" height="2"><Fill color="#77ffffff" /></Ellipse>
+                    <Ellipse x="374" y="224" width="2" height="2"><Fill color="#77ffffff" /></Ellipse>
+                </PartDraw>
+
+                <!-- Twinkling stars group A -->
+                <PartDraw x="0" y="0" width="450" height="266" alpha="200">
+                    <Transform target="alpha" value="([SECOND] % 2 == 0) ? 245 : 115" />
+                    <Ellipse x="192" y="34" width="4" height="4"><Fill color="#ffffffff" /></Ellipse>
+                    <Ellipse x="308" y="82" width="3" height="3"><Fill color="#ffeef6ff" /></Ellipse>
+                    <Ellipse x="98" y="138" width="3" height="3"><Fill color="#fffff6dd" /></Ellipse>
+                    <Ellipse x="352" y="168" width="3" height="3"><Fill color="#ffffffff" /></Ellipse>
+                    <Ellipse x="62" y="176" width="2" height="2"><Fill color="#ddeef6ff" /></Ellipse>
+                </PartDraw>
+
+                <!-- Twinkling stars group B (offset phase) -->
+                <PartDraw x="0" y="0" width="450" height="266" alpha="160">
+                    <Transform target="alpha" value="([SECOND] % 2 == 1) ? 245 : 115" />
+                    <Ellipse x="252" y="30" width="4" height="4"><Fill color="#fffff4d6" /></Ellipse>
+                    <Ellipse x="142" y="84" width="3" height="3"><Fill color="#ffffffff" /></Ellipse>
+                    <Ellipse x="348" y="122" width="3" height="3"><Fill color="#ffeef6ff" /></Ellipse>
+                    <Ellipse x="88" y="172" width="3" height="3"><Fill color="#ffffffff" /></Ellipse>
+                    <Ellipse x="386" y="174" width="2" height="2"><Fill color="#ddffffff" /></Ellipse>
+                </PartDraw>
+            </Group>
+
+            <!-- =============================================================== -->
+            <!-- 3. ORBITING SUN (rises East at 06:00, zenith 12:00, sets 18:00) -->
+            <!-- =============================================================== -->
+            <Group name="sun_orbit" x="25" y="71" width="400" height="195"
+                pivotX="0.5" pivotY="1.0" alpha="0">
+                <Transform target="angle"
+                    value="(([HOUR_0_23] + ([MINUTE] / 60.0)) - 12.0) * 15.0" />
+                <Transform target="alpha"
+                    value="(([HOUR_0_23] + ([MINUTE] / 60.0)) &gt;= 5.75 &amp;&amp; ([HOUR_0_23] + ([MINUTE] / 60.0)) &lt;= 18.25) ? 255 : 0" />
+
+                <!-- Soft solar halo + bright sun disc centered at top of orbit (200, 0) -->
+                <PartDraw x="155" y="-45" width="90" height="90">
+                    <Ellipse x="0" y="0" width="90" height="90">
+                        <Fill color="#88ffe082">
+                            <RadialGradient centerX="45" centerY="45" radius="45"
+                                colors="#bbfff8d6 #55ffd54f #00ffd54f"
+                                positions="0.0 0.45 1.0" />
+                        </Fill>
+                    </Ellipse>
+                    <Ellipse x="29" y="29" width="32" height="32">
+                        <Fill color="#fffffde7">
+                            <RadialGradient centerX="45" centerY="45" radius="16"
+                                colors="#ffffffff #fffff3b0 #ffffd54f"
+                                positions="0.0 0.7 1.0" />
+                        </Fill>
+                    </Ellipse>
+                </PartDraw>
+            </Group>
+
+            <!-- =============================================================== -->
+            <!-- 4. ORBITING MOON (rises at 18:00, zenith 00:00, sets 06:00)     -->
+            <!--    "live" computes real lunar phase from [UTC_TIMESTAMP]        -->
+            <!-- =============================================================== -->
+            <Group name="moon_orbit" x="25" y="71" width="400" height="195"
+                pivotX="0.5" pivotY="1.0" alpha="0">
+                <Transform target="angle"
+                    value="((([HOUR_0_23] + ([MINUTE] / 60.0) + 12.0) % 24.0) - 12.0) * 15.0" />
+                <Transform target="alpha"
+                    value="(([HOUR_0_23] + ([MINUTE] / 60.0)) &lt;= 6.25 || ([HOUR_0_23] + ([MINUTE] / 60.0)) &gt;= 17.75) ? 255 : 0" />
+
+                <!-- Subtle cool lunar halo -->
+                <PartDraw x="166" y="-34" width="68" height="68">
+                    <Ellipse x="0" y="0" width="68" height="68">
+                        <Fill color="#44cce6ff">
+                            <RadialGradient centerX="34" centerY="34" radius="34"
+                                colors="#66dceeff #22a8d4ff #00a8d4ff"
+                                positions="0.0 0.5 1.0" />
+                        </Fill>
+                    </Ellipse>
+                </PartDraw>
+
+                <!-- Upright moon sprite at top of orbit (counter-rotated so crescent stays upright) -->
+                <Group name="moon_sprite" x="182" y="-18" width="36" height="36"
+                    pivotX="0.5" pivotY="0.5">
+                    <Transform target="angle"
+                        value="-1.0 * (((([HOUR_0_23] + ([MINUTE] / 60.0) + 12.0) % 24.0) - 12.0) * 15.0)" />
+
+                    <ListConfiguration id="moon">
+                        <!-- Real lunar cycle: ref New Moon = 2024-01-11 11:57 UTC (1704974220000 ms), synodic month = 29.53059 days -->
+                        <ListOption id="live">
+                            <Group name="moon_live_auto" x="0" y="0" width="36" height="36">
+                                <PartImage x="0" y="0" width="36" height="36" alpha="0">
+                                    <Transform target="alpha" value="((((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &lt; 0.0625 || (((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &gt;= 0.9375) ? 255 : 0" />
+                                    <Image resource="@drawable/moon_new" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="36" height="36" alpha="0">
+                                    <Transform target="alpha" value="((((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &gt;= 0.0625 &amp;&amp; (((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &lt; 0.1875) ? 255 : 0" />
+                                    <Image resource="@drawable/moon_waxing_crescent" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="36" height="36" alpha="0">
+                                    <Transform target="alpha" value="((((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &gt;= 0.1875 &amp;&amp; (((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &lt; 0.3125) ? 255 : 0" />
+                                    <Image resource="@drawable/moon_first_quarter" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="36" height="36" alpha="0">
+                                    <Transform target="alpha" value="((((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &gt;= 0.3125 &amp;&amp; (((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &lt; 0.4375) ? 255 : 0" />
+                                    <Image resource="@drawable/moon_waxing_gibbous" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="36" height="36" alpha="0">
+                                    <Transform target="alpha" value="((((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &gt;= 0.4375 &amp;&amp; (((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &lt; 0.5625) ? 255 : 0" />
+                                    <Image resource="@drawable/moon_full" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="36" height="36" alpha="0">
+                                    <Transform target="alpha" value="((((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &gt;= 0.5625 &amp;&amp; (((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &lt; 0.6875) ? 255 : 0" />
+                                    <Image resource="@drawable/moon_waning_gibbous" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="36" height="36" alpha="0">
+                                    <Transform target="alpha" value="((((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &gt;= 0.6875 &amp;&amp; (((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &lt; 0.8125) ? 255 : 0" />
+                                    <Image resource="@drawable/moon_last_quarter" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="36" height="36" alpha="0">
+                                    <Transform target="alpha" value="((((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &gt;= 0.8125 &amp;&amp; (((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059) &lt; 0.9375) ? 255 : 0" />
+                                    <Image resource="@drawable/moon_waning_crescent" />
+                                </PartImage>
+                            </Group>
+                        </ListOption>
+                        <ListOption id="new">
+                            <PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/moon_new" /></PartImage>
+                        </ListOption>
+                        <ListOption id="waxing_crescent">
+                            <PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/moon_waxing_crescent" /></PartImage>
+                        </ListOption>
+                        <ListOption id="first_quarter">
+                            <PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/moon_first_quarter" /></PartImage>
+                        </ListOption>
+                        <ListOption id="waxing_gibbous">
+                            <PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/moon_waxing_gibbous" /></PartImage>
+                        </ListOption>
+                        <ListOption id="full">
+                            <PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/moon_full" /></PartImage>
+                        </ListOption>
+                        <ListOption id="waning_gibbous">
+                            <PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/moon_waning_gibbous" /></PartImage>
+                        </ListOption>
+                        <ListOption id="last_quarter">
+                            <PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/moon_last_quarter" /></PartImage>
+                        </ListOption>
+                        <ListOption id="waning_crescent">
+                            <PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/moon_waning_crescent" /></PartImage>
+                        </ListOption>
+                    </ListConfiguration>
+                </Group>
+            </Group>
+
+            <!-- =============================================================== -->
+            <!-- 5. WEATHER SKY TINT OVERLAY (dims/tints sky & stars naturally)  -->
+            <!-- =============================================================== -->
+            <ListConfiguration id="weather">
+                <ListOption id="off">
+                    <Group name="tint_off" x="0" y="0" width="450" height="266" />
+                </ListOption>
+                <ListOption id="clear">
+                    <Group name="tint_clear" x="0" y="0" width="450" height="266" />
+                </ListOption>
+                <ListOption id="partly">
+                    <PartDraw x="0" y="0" width="450" height="266">
+                        <Rectangle x="0" y="0" width="450" height="266">
+                            <Fill color="#20cbd5e1" />
+                        </Rectangle>
+                    </PartDraw>
+                </ListOption>
+                <ListOption id="cloudy">
+                    <PartDraw x="0" y="0" width="450" height="266">
+                        <Rectangle x="0" y="0" width="450" height="266">
+                            <Fill color="#5564748b" />
+                        </Rectangle>
+                    </PartDraw>
+                </ListOption>
+                <ListOption id="fog">
+                    <PartDraw x="0" y="0" width="450" height="266">
+                        <Rectangle x="0" y="0" width="450" height="266">
+                            <Fill color="#6694a3b8" />
+                        </Rectangle>
+                    </PartDraw>
+                </ListOption>
+                <ListOption id="rain">
+                    <PartDraw x="0" y="0" width="450" height="266">
+                        <Rectangle x="0" y="0" width="450" height="266">
+                            <Fill color="#661e293b" />
+                        </Rectangle>
+                    </PartDraw>
+                </ListOption>
+                <ListOption id="storm">
+                    <PartDraw x="0" y="0" width="450" height="266">
+                        <Rectangle x="0" y="0" width="450" height="266">
+                            <Fill color="#880f172a" />
+                        </Rectangle>
+                    </PartDraw>
+                </ListOption>
+                <ListOption id="snow">
+                    <PartDraw x="0" y="0" width="450" height="266">
+                        <Rectangle x="0" y="0" width="450" height="266">
+                            <Fill color="#38e2e8f0" />
+                        </Rectangle>
+                    </PartDraw>
+                </ListOption>
+            </ListConfiguration>
+        </Group>
+
+        <!-- =================================================================== -->
+        <!-- 6. GROUND HORIZON (clips rising/setting sun & moon cleanly at y=266)-->
+        <!-- =================================================================== -->
+        <Group name="ground_layer" x="0" y="266" width="450" height="184">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <PartDraw x="0" y="0" width="450" height="184">
+                <Rectangle x="0" y="0" width="450" height="184">
+                    <Fill color="#ff0c1018">
+                        <LinearGradient startX="225" startY="0" endX="225" endY="184"
+                            colors="#ff141b29 #ff080b12 #ff000000"
+                            positions="0.0 0.45 1.0" />
+                    </Fill>
+                </Rectangle>
+            </PartDraw>
+        </Group>
+
+        <!-- =================================================================== -->
+        <!-- 7. DIGITAL CLOCK (centered above horizon, stays visible in Ambient) -->
+        <!-- =================================================================== -->
+        <DigitalClock x="25" y="128" width="400" height="120">
+            <TimeText x="0" y="0" width="400" height="120" format="h:mm"
+                hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="100" weight="BOLD" color="#ffffffff" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- =================================================================== -->
+        <!-- 8. MIDDLE HORIZON PROGRESS BAR (seconds / minutes / battery / off)  -->
+        <!-- =================================================================== -->
+        <ListConfiguration id="middle_bar">
+            <ListOption id="seconds">
+                <Group name="bar_seconds" x="65" y="263" width="320" height="6">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <PartDraw x="0" y="1" width="320" height="4">
+                        <RoundRectangle x="0" y="0" width="320" height="4" cornerRadiusX="2" cornerRadiusY="2">
+                            <Fill color="#44ffffff" />
+                        </RoundRectangle>
+                    </PartDraw>
+                    <PartDraw x="0" y="1" width="320" height="4">
+                        <RoundRectangle x="0" y="0" width="0" height="4" cornerRadiusX="2" cornerRadiusY="2">
+                            <Transform target="width" value="320 * ([SECOND] / 60.0)" />
+                            <Fill color="#ffffffff" />
+                        </RoundRectangle>
+                    </PartDraw>
+                </Group>
+            </ListOption>
+            <ListOption id="minutes">
+                <Group name="bar_minutes" x="65" y="263" width="320" height="6">
+                    <PartDraw x="0" y="1" width="320" height="4">
+                        <RoundRectangle x="0" y="0" width="320" height="4" cornerRadiusX="2" cornerRadiusY="2">
+                            <Fill color="#44ffffff" />
+                        </RoundRectangle>
+                    </PartDraw>
+                    <PartDraw x="0" y="1" width="320" height="4">
+                        <RoundRectangle x="0" y="0" width="0" height="4" cornerRadiusX="2" cornerRadiusY="2">
+                            <Transform target="width" value="320 * ([MINUTE] / 60.0)" />
+                            <Fill color="#ffffffff" />
+                        </RoundRectangle>
+                    </PartDraw>
+                </Group>
+            </ListOption>
+            <ListOption id="battery">
+                <Group name="bar_battery" x="65" y="263" width="320" height="6">
+                    <PartDraw x="0" y="1" width="320" height="4">
+                        <RoundRectangle x="0" y="0" width="320" height="4" cornerRadiusX="2" cornerRadiusY="2">
+                            <Fill color="#44ffffff" />
+                        </RoundRectangle>
+                    </PartDraw>
+                    <PartDraw x="0" y="1" width="320" height="4">
+                        <RoundRectangle x="0" y="0" width="0" height="4" cornerRadiusX="2" cornerRadiusY="2">
+                            <Transform target="width" value="320 * ([BATTERY_PERCENT] / 100.0)" />
+                            <Fill color="#ff7ee787" />
+                        </RoundRectangle>
+                    </PartDraw>
+                </Group>
+            </ListOption>
+            <ListOption id="off">
+                <Group name="bar_off" x="0" y="0" width="450" height="450" />
+            </ListOption>
+        </ListConfiguration>
+
+        <!-- =================================================================== -->
+        <!-- 9. DATE (below horizon bar)                                         -->
+        <!-- =================================================================== -->
         <BooleanConfiguration id="show_date">
             <BooleanOption id="TRUE">
-                <Group name="content" x="0" y="0" width="450" height="450">
-                    <PartText x="75" y="290" width="300" height="40">
-                <Text><Font family="sans-serif" size="26" color="#ffe6e6e6">[MONTH_S] [DAY]</Font></Text>
-            </PartText>
+                <Group name="date_group" x="0" y="0" width="450" height="450">
+                    <PartText x="75" y="288" width="300" height="44">
+                        <Text align="CENTER">
+                            <Font family="SYNC_TO_DEVICE" size="26" color="#ffe6e6e6">
+                                <Template>%s, %s %d<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[MONTH_S]" /><Parameter expression="[DAY]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
                 </Group>
             </BooleanOption>
             <BooleanOption id="FALSE">
-                <Group name="empty_FALSE" x="0" y="0" width="450" height="450" />
+                <Group name="date_empty" x="0" y="0" width="450" height="450" />
             </BooleanOption>
         </BooleanConfiguration>
 
-        <!-- Weather, by the Weather setting -->
-        <ListConfiguration id="weather">
-            <ListOption id="partly">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/weather_cloudy" /></PartImage>
-            </ListOption>
-            <ListOption id="storm">
-                <Group name="empty_storm" x="0" y="0" width="450" height="450" />
-            </ListOption>
-            <ListOption id="snow">
-                <Group name="empty_snow" x="0" y="0" width="450" height="450" />
-            </ListOption>
-            <ListOption id="off">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/weather_cloudy" /></PartImage>
-            </ListOption>
-            <ListOption id="clear">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/weather_fog" /></PartImage>
-            </ListOption>
-            <ListOption id="cloudy">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/weather_rain" /></PartImage>
-            </ListOption>
-            <ListOption id="fog">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/weather_storm" /></PartImage>
-            </ListOption>
-            <ListOption id="rain">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/weather_snow" /></PartImage>
-            </ListOption>
-        </ListConfiguration>
+        <!-- =================================================================== -->
+        <!-- 10. WEATHER BADGE (compact icon below date, out of sun/moon path)   -->
+        <!-- =================================================================== -->
+        <Group name="weather_badge" x="0" y="0" width="450" height="450">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <ListConfiguration id="weather">
+                <ListOption id="off">
+                    <Group name="badge_off" x="0" y="0" width="450" height="450" />
+                </ListOption>
+                <ListOption id="clear">
+                    <Group name="badge_clear" x="0" y="0" width="450" height="450" />
+                </ListOption>
+                <ListOption id="partly">
+                    <PartImage x="209" y="346" width="32" height="32" alpha="210">
+                        <Image resource="@drawable/weather_cloudy" />
+                    </PartImage>
+                </ListOption>
+                <ListOption id="cloudy">
+                    <PartImage x="209" y="346" width="32" height="32" alpha="210">
+                        <Image resource="@drawable/weather_cloudy" />
+                    </PartImage>
+                </ListOption>
+                <ListOption id="fog">
+                    <PartImage x="209" y="346" width="32" height="32" alpha="210">
+                        <Image resource="@drawable/weather_fog" />
+                    </PartImage>
+                </ListOption>
+                <ListOption id="rain">
+                    <PartImage x="209" y="346" width="32" height="32" alpha="210">
+                        <Image resource="@drawable/weather_rain" />
+                    </PartImage>
+                </ListOption>
+                <ListOption id="storm">
+                    <PartImage x="209" y="346" width="32" height="32" alpha="210">
+                        <Image resource="@drawable/weather_storm" />
+                    </PartImage>
+                </ListOption>
+                <ListOption id="snow">
+                    <PartImage x="209" y="346" width="32" height="32" alpha="210">
+                        <Image resource="@drawable/weather_snow" />
+                    </PartImage>
+                </ListOption>
+            </ListConfiguration>
+        </Group>
 
-        <!-- Moon phase, by the Moon phase setting -->
-        <ListConfiguration id="moon">
-            <ListOption id="live">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_live" /></PartImage>
-            </ListOption>
-            <ListOption id="new">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_new" /></PartImage>
-            </ListOption>
-            <ListOption id="waxing_crescent">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_waxing_crescent" /></PartImage>
-            </ListOption>
-            <ListOption id="first_quarter">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_first_quarter" /></PartImage>
-            </ListOption>
-            <ListOption id="waxing_gibbous">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_waxing_gibbous" /></PartImage>
-            </ListOption>
-            <ListOption id="full">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_full" /></PartImage>
-            </ListOption>
-            <ListOption id="waning_gibbous">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_waning_gibbous" /></PartImage>
-            </ListOption>
-            <ListOption id="last_quarter">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_last_quarter" /></PartImage>
-            </ListOption>
-            <ListOption id="waning_crescent">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/moon_waning_crescent" /></PartImage>
-            </ListOption>
-        </ListConfiguration>
-
-        <!-- Middle bar, by the Middle bar setting -->
-        <ListConfiguration id="middle_bar">
-            <ListOption id="seconds">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/middle_bar_seconds" /></PartImage>
-            </ListOption>
-            <ListOption id="minutes">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/middle_bar_minutes" /></PartImage>
-            </ListOption>
-            <ListOption id="battery">
-                <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/middle_bar_battery" /></PartImage>
-            </ListOption>
-            <ListOption id="off">
-                <Group name="empty_off" x="0" y="0" width="450" height="450" />
-            </ListOption>
-        </ListConfiguration>
-
-        <!-- Border shadow, by the Border shadow setting -->
+        <!-- =================================================================== -->
+        <!-- 11. BORDER SHADOW VIGNETTE (hidden in Ambient mode)                 -->
+        <!-- =================================================================== -->
         <BooleanConfiguration id="border_shadow">
             <BooleanOption id="TRUE">
-                <Group name="content" x="0" y="0" width="450" height="450">
+                <Group name="shadow_group" x="0" y="0" width="450" height="450">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
                     <PartDraw x="0" y="0" width="450" height="450">
-                <Arc centerX="225" centerY="225" width="440" height="440" startAngle="0" endAngle="360">
-                    <Stroke thickness="20" color="#66000000" />
-                </Arc>
-            </PartDraw>
+                        <Arc centerX="225" centerY="225" width="440" height="440" startAngle="0" endAngle="360">
+                            <Stroke thickness="20" color="#66000000" />
+                        </Arc>
+                    </PartDraw>
                 </Group>
             </BooleanOption>
             <BooleanOption id="FALSE">
-                <Group name="empty_FALSE" x="0" y="0" width="450" height="450" />
+                <Group name="shadow_empty" x="0" y="0" width="450" height="450" />
             </BooleanOption>
         </BooleanConfiguration>
 
