@@ -46,7 +46,7 @@
 
         <!-- Time: the digital clock; the sky, sun and stars are not ported yet -->
         <PartText x="25" y="120" width="400" height="150">
-            <Text><Font family="sans-serif" size="120" color="#ffffffff">[HOUR]:[MINUTE]</Font></Text>
+            <Text><Font family="sans-serif" size="120" color="#ffffffff">[HOUR_1_12]:[MINUTE_Z]</Font></Text>
         </PartText>
 
         <!-- Date, shown by the Show date setting -->
