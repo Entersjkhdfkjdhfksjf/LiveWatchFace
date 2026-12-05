@@ -59,6 +59,10 @@ jobs:
         run: |
           java -jar "$GITHUB_WORKSPACE/tools/wff-validator.jar" 1 app/src/main/res/raw/watchface.xml
 
+      - name: Check manifest and watch_face_info.xml
+        run: |
+          python3 "$GITHUB_WORKSPACE/tools/check-wff-package.py" app 1
+
       - name: Build release APK and AAB
         shell: bash
         run: |
