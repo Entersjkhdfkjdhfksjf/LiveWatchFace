@@ -1,45 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WatchFace width="450" height="450" clipShape="CIRCLE">
 
+    <!-- Bare resource IDs (no @string/ or @drawable/ prefix) as required by WFF -->
     <UserConfigurations>
-        <ListConfiguration id="weather" displayName="@string/setting_weather" defaultValue="partly"
-            icon="@drawable/weather_cloudy">
-            <ListOption id="partly" displayName="@string/opt_weather_partly" />
-            <ListOption id="off" displayName="@string/opt_weather_off" />
-            <ListOption id="clear" displayName="@string/opt_weather_clear" />
-            <ListOption id="cloudy" displayName="@string/opt_weather_cloudy" />
-            <ListOption id="fog" displayName="@string/opt_weather_fog" />
-            <ListOption id="rain" displayName="@string/opt_weather_rain" />
-            <ListOption id="storm" displayName="@string/opt_weather_storm" />
-            <ListOption id="snow" displayName="@string/opt_weather_snow" />
+        <ListConfiguration id="weather" displayName="setting_weather"
+            screenReaderText="setting_weather" defaultValue="partly" icon="weather_setting">
+            <ListOption id="partly" displayName="opt_weather_partly"
+                screenReaderText="opt_weather_partly" icon="weather_cloudy" />
+            <ListOption id="off" displayName="opt_weather_off"
+                screenReaderText="opt_weather_off" />
+            <ListOption id="clear" displayName="opt_weather_clear"
+                screenReaderText="opt_weather_clear" />
+            <ListOption id="cloudy" displayName="opt_weather_cloudy"
+                screenReaderText="opt_weather_cloudy" icon="weather_cloudy" />
+            <ListOption id="fog" displayName="opt_weather_fog"
+                screenReaderText="opt_weather_fog" icon="weather_fog" />
+            <ListOption id="rain" displayName="opt_weather_rain"
+                screenReaderText="opt_weather_rain" icon="weather_rain" />
+            <ListOption id="storm" displayName="opt_weather_storm"
+                screenReaderText="opt_weather_storm" icon="weather_storm" />
+            <ListOption id="snow" displayName="opt_weather_snow"
+                screenReaderText="opt_weather_snow" icon="weather_snow" />
         </ListConfiguration>
 
-        <ListConfiguration id="moon" displayName="@string/setting_moon" defaultValue="live"
-            icon="@drawable/moon_live">
-            <ListOption id="live" displayName="@string/opt_moon_live" />
-            <ListOption id="new" displayName="@string/opt_moon_new" />
-            <ListOption id="waxing_crescent" displayName="@string/opt_moon_waxing_crescent" />
-            <ListOption id="first_quarter" displayName="@string/opt_moon_first_quarter" />
-            <ListOption id="waxing_gibbous" displayName="@string/opt_moon_waxing_gibbous" />
-            <ListOption id="full" displayName="@string/opt_moon_full" />
-            <ListOption id="waning_gibbous" displayName="@string/opt_moon_waning_gibbous" />
-            <ListOption id="last_quarter" displayName="@string/opt_moon_last_quarter" />
-            <ListOption id="waning_crescent" displayName="@string/opt_moon_waning_crescent" />
+        <ListConfiguration id="moon" displayName="setting_moon"
+            screenReaderText="setting_moon" defaultValue="live" icon="moon_live">
+            <ListOption id="live" displayName="opt_moon_live"
+                screenReaderText="opt_moon_live" icon="moon_live" />
+            <ListOption id="new" displayName="opt_moon_new"
+                screenReaderText="opt_moon_new" icon="moon_new" />
+            <ListOption id="waxing_crescent" displayName="opt_moon_waxing_crescent"
+                screenReaderText="opt_moon_waxing_crescent" icon="moon_waxing_crescent" />
+            <ListOption id="first_quarter" displayName="opt_moon_first_quarter"
+                screenReaderText="opt_moon_first_quarter" icon="moon_first_quarter" />
+            <ListOption id="waxing_gibbous" displayName="opt_moon_waxing_gibbous"
+                screenReaderText="opt_moon_waxing_gibbous" icon="moon_waxing_gibbous" />
+            <ListOption id="full" displayName="opt_moon_full"
+                screenReaderText="opt_moon_full" icon="moon_full" />
+            <ListOption id="waning_gibbous" displayName="opt_moon_waning_gibbous"
+                screenReaderText="opt_moon_waning_gibbous" icon="moon_waning_gibbous" />
+            <ListOption id="last_quarter" displayName="opt_moon_last_quarter"
+                screenReaderText="opt_moon_last_quarter" icon="moon_last_quarter" />
+            <ListOption id="waning_crescent" displayName="opt_moon_waning_crescent"
+                screenReaderText="opt_moon_waning_crescent" icon="moon_waning_crescent" />
         </ListConfiguration>
 
-        <ListConfiguration id="middle_bar" displayName="@string/setting_bar" defaultValue="seconds"
-            icon="@drawable/middle_bar_seconds">
-            <ListOption id="seconds" displayName="@string/opt_bar_seconds" />
-            <ListOption id="minutes" displayName="@string/opt_bar_minutes" />
-            <ListOption id="battery" displayName="@string/opt_bar_battery" />
-            <ListOption id="off" displayName="@string/opt_bar_off" />
+        <ListConfiguration id="middle_bar" displayName="setting_bar"
+            screenReaderText="setting_bar" defaultValue="seconds" icon="middle_bar_seconds">
+            <ListOption id="seconds" displayName="opt_bar_seconds"
+                screenReaderText="opt_bar_seconds" icon="middle_bar_seconds" />
+            <ListOption id="minutes" displayName="opt_bar_minutes"
+                screenReaderText="opt_bar_minutes" icon="middle_bar_minutes" />
+            <ListOption id="battery" displayName="opt_bar_battery"
+                screenReaderText="opt_bar_battery" icon="middle_bar_battery" />
+            <ListOption id="off" displayName="opt_bar_off"
+                screenReaderText="opt_bar_off" icon="middle_bar_disabled" />
         </ListConfiguration>
 
-        <BooleanConfiguration id="show_date" displayName="@string/setting_show_date"
-            defaultValue="TRUE" icon="@drawable/date_setting" />
+        <BooleanConfiguration id="show_date" displayName="setting_show_date"
+            screenReaderText="setting_show_date" defaultValue="TRUE" icon="date_setting" />
 
-        <BooleanConfiguration id="border_shadow" displayName="@string/setting_shadow"
-            defaultValue="FALSE" icon="@drawable/border_shadow_setting" />
+        <BooleanConfiguration id="border_shadow" displayName="setting_shadow"
+            screenReaderText="setting_shadow" defaultValue="FALSE" icon="border_shadow_setting" />
     </UserConfigurations>
 
     <Scene backgroundColor="#FF000000">
@@ -482,31 +504,31 @@
                 pivotX="0.5" pivotY="0.5">
                 <Transform target="angle" value="((acos(clamp((-0.0145 - (0.224951 * (0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))))) / (0.974370 * cos(asin((0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))))), -1.0, 1.0)) * 57.29578) &gt; abs((((15.0 * (([HOUR_0_23] + ([MINUTE] / 60.0) + ([SECOND] / 3600.0)) - [IS_DAYLIGHT_SAVING_TIME] + ((9.87 * sin(2 * (0.0172142 * ([DAY_OF_YEAR] - 81))) - 7.53 * cos((0.0172142 * ([DAY_OF_YEAR] - 81))) - 1.5 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))) / 60.0) - 12.0) + 540.0) % 360.0) - 180.0))) ? ((90.0 * (((15.0 * (([HOUR_0_23] + ([MINUTE] / 60.0) + ([SECOND] / 3600.0)) - [IS_DAYLIGHT_SAVING_TIME] + ((9.87 * sin(2 * (0.0172142 * ([DAY_OF_YEAR] - 81))) - 7.53 * cos((0.0172142 * ([DAY_OF_YEAR] - 81))) - 1.5 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))) / 60.0) - 12.0) + 540.0) % 360.0) - 180.0)) / (acos(clamp((-0.0145 - (0.224951 * (0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))))) / (0.974370 * cos(asin((0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))))), -1.0, 1.0)) * 57.29578)) : (((((((15.0 * (([HOUR_0_23] + ([MINUTE] / 60.0) + ([SECOND] / 3600.0)) - [IS_DAYLIGHT_SAVING_TIME] + ((9.87 * sin(2 * (0.0172142 * ([DAY_OF_YEAR] - 81))) - 7.53 * cos((0.0172142 * ([DAY_OF_YEAR] - 81))) - 1.5 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))) / 60.0) - 12.0) + 540.0) % 360.0) - 180.0) + 360.0 - (acos(clamp((-0.0145 - (0.224951 * (0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))))) / (0.974370 * cos(asin((0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))))), -1.0, 1.0)) * 57.29578)) % 360.0) / (360.0 - 2.0 * (acos(clamp((-0.0145 - (0.224951 * (0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))))) / (0.974370 * cos(asin((0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))))), -1.0, 1.0)) * 57.29578))) * 180.0 - 90.0)" />
 
-                <!-- Sun (visible when sun is above horizon) -->
-                <Group name="sun_body" x="185" y="20" width="80" height="80" alpha="0">
+                <!-- Sun (100x100 container centered at 225,60 so radial halo fades to 0 inside bounds) -->
+                <Group name="sun_body" x="175" y="10" width="100" height="100" alpha="0">
                     <Transform target="alpha" value="((acos(clamp((-0.0145 - (0.224951 * (0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))))) / (0.974370 * cos(asin((0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))))), -1.0, 1.0)) * 57.29578) &gt; abs((((15.0 * (([HOUR_0_23] + ([MINUTE] / 60.0) + ([SECOND] / 3600.0)) - [IS_DAYLIGHT_SAVING_TIME] + ((9.87 * sin(2 * (0.0172142 * ([DAY_OF_YEAR] - 81))) - 7.53 * cos((0.0172142 * ([DAY_OF_YEAR] - 81))) - 1.5 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))) / 60.0) - 12.0) + 540.0) % 360.0) - 180.0))) ? 255 : 0" />
 
-                    <!-- Solar glow (scales 0.5 -> 1.0 as sun climbs to 25°) -->
-                    <PartDraw x="0" y="0" width="80" height="80" pivotX="0.5" pivotY="0.5">
-                        <Transform target="scaleX" value="0.5 + 0.5 * clamp(((0.224951 * (0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))) + (0.974370 * cos(asin((0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))))) * cos(((((15.0 * (([HOUR_0_23] + ([MINUTE] / 60.0) + ([SECOND] / 3600.0)) - [IS_DAYLIGHT_SAVING_TIME] + ((9.87 * sin(2 * (0.0172142 * ([DAY_OF_YEAR] - 81))) - 7.53 * cos((0.0172142 * ([DAY_OF_YEAR] - 81))) - 1.5 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))) / 60.0) - 12.0) + 540.0) % 360.0) - 180.0) * 0.01745329))) / 0.422618, 0.0, 1.0)" />
-                        <Transform target="scaleY" value="0.5 + 0.5 * clamp(((0.224951 * (0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))) + (0.974370 * cos(asin((0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))))) * cos(((((15.0 * (([HOUR_0_23] + ([MINUTE] / 60.0) + ([SECOND] / 3600.0)) - [IS_DAYLIGHT_SAVING_TIME] + ((9.87 * sin(2 * (0.0172142 * ([DAY_OF_YEAR] - 81))) - 7.53 * cos((0.0172142 * ([DAY_OF_YEAR] - 81))) - 1.5 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))) / 60.0) - 12.0) + 540.0) % 360.0) - 180.0) * 0.01745329))) / 0.422618, 0.0, 1.0)" />
-                        <Ellipse x="0" y="0" width="80" height="80">
-                            <Fill color="#D9FFF3D6">
-                                <RadialGradient centerX="40" centerY="40" radius="40"
-                                    colors="#D9FFF3D6 #BDFFEEC4 #9EFFE4A8 #80FFD98E #61F7C978 #45ECB763 #2BDFA452 #14D09244 #00C48238" />
+                    <!-- Smooth radial solar glow (radius transforms 24->46 directly on RadialGradient) -->
+                    <PartDraw x="0" y="0" width="100" height="100">
+                        <Ellipse x="0" y="0" width="100" height="100">
+                            <Fill color="#FFFFFFFF">
+                                <RadialGradient centerX="50" centerY="50" radius="46"
+                                    colors="#D9FFF3D6 #B5FFE9B8 #80FFD98E #48F2BE68 #1EDB9F4C #00C48238" positions="0.0 0.22 0.44 0.66 0.84 1.0">
+                                    <Transform target="radius" value="24.0 + 22.0 * clamp(((0.224951 * (0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))) + (0.974370 * cos(asin((0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))))) * cos(((((15.0 * (([HOUR_0_23] + ([MINUTE] / 60.0) + ([SECOND] / 3600.0)) - [IS_DAYLIGHT_SAVING_TIME] + ((9.87 * sin(2 * (0.0172142 * ([DAY_OF_YEAR] - 81))) - 7.53 * cos((0.0172142 * ([DAY_OF_YEAR] - 81))) - 1.5 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))) / 60.0) - 12.0) + 540.0) % 360.0) - 180.0) * 0.01745329))) / 0.422618, 0.0, 1.0)" />
+                                </RadialGradient>
                             </Fill>
                         </Ellipse>
                     </PartDraw>
 
-                    <!-- Ochre horizon sun disc (r=15) -->
-                    <PartDraw x="25" y="25" width="30" height="30">
+                    <!-- Ochre horizon sun disc (r=15, centered at 50,50) -->
+                    <PartDraw x="35" y="35" width="30" height="30">
                         <Ellipse x="0" y="0" width="30" height="30">
                             <Fill color="#FFE8A54A" />
                         </Ellipse>
                     </PartDraw>
 
                     <!-- Cream whitening disc (fades in with solar altitude) -->
-                    <PartDraw x="25" y="25" width="30" height="30" alpha="0">
+                    <PartDraw x="35" y="35" width="30" height="30" alpha="0">
                         <Transform target="alpha" value="255.0 * clamp(((0.224951 * (0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))) + (0.974370 * cos(asin((0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))))) * cos(((((15.0 * (([HOUR_0_23] + ([MINUTE] / 60.0) + ([SECOND] / 3600.0)) - [IS_DAYLIGHT_SAVING_TIME] + ((9.87 * sin(2 * (0.0172142 * ([DAY_OF_YEAR] - 81))) - 7.53 * cos((0.0172142 * ([DAY_OF_YEAR] - 81))) - 1.5 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))) / 60.0) - 12.0) + 540.0) % 360.0) - 180.0) * 0.01745329))), 0.0, 1.0)" />
                         <Ellipse x="0" y="0" width="30" height="30">
                             <Fill color="#FFFFF5D8" />
@@ -514,23 +536,23 @@
                     </PartDraw>
                 </Group>
 
-                <!-- Moon (visible when sun is below horizon) -->
-                <Group name="moon_body" x="185" y="20" width="80" height="80" alpha="0">
+                <!-- Moon (100x100 container centered at 225,60) -->
+                <Group name="moon_body" x="175" y="10" width="100" height="100" alpha="0">
                     <Transform target="alpha" value="((acos(clamp((-0.0145 - (0.224951 * (0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))))) / (0.974370 * cos(asin((0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))))), -1.0, 1.0)) * 57.29578) &gt; abs((((15.0 * (([HOUR_0_23] + ([MINUTE] / 60.0) + ([SECOND] / 3600.0)) - [IS_DAYLIGHT_SAVING_TIME] + ((9.87 * sin(2 * (0.0172142 * ([DAY_OF_YEAR] - 81))) - 7.53 * cos((0.0172142 * ([DAY_OF_YEAR] - 81))) - 1.5 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))) / 60.0) - 12.0) + 540.0) % 360.0) - 180.0))) ? 0 : 255" />
 
-                    <!-- Lunar halo (alpha scales with lunar illumination) -->
-                    <PartDraw x="0" y="0" width="80" height="80" alpha="128">
+                    <!-- Smooth radial lunar halo -->
+                    <PartDraw x="0" y="0" width="100" height="100" alpha="128">
                         <Transform target="alpha" value="255.0 * ((1.0 - cos(6.283185 * (((([UTC_TIMESTAMP] - 1704974220000) / 86400000.0) % 29.53059) / 29.53059))) / 2.0)" />
-                        <Ellipse x="0" y="0" width="80" height="80">
-                            <Fill color="#8CD2E0FF">
-                                <RadialGradient centerX="40" centerY="40" radius="40"
-                                    colors="#8CD2E0FF #75C6D8FF #60BACFFF #4CADC6FF #3A9FBDFF #2A91B4FF #1B83ABFF #0D74A1FF #006598FF" />
+                        <Ellipse x="0" y="0" width="100" height="100">
+                            <Fill color="#FFFFFFFF">
+                                <RadialGradient centerX="50" centerY="50" radius="46"
+                                    colors="#8CD2E0FF #68C0D6FF #44A8C6FF #248DB3FF #0D729EFF #006598FF" positions="0.0 0.22 0.44 0.66 0.84 1.0" />
                             </Fill>
                         </Ellipse>
                     </PartDraw>
 
-                    <!-- Upright moon phase disc (30x30 centered at 225,60) -->
-                    <Group name="moon_phase_sprite" x="25" y="25" width="30" height="30"
+                    <!-- Upright moon phase disc (30x30 centered at 50,50) -->
+                    <Group name="moon_phase_sprite" x="35" y="35" width="30" height="30"
                         pivotX="0.5" pivotY="0.5">
                         <Transform target="angle" value="-1.0 * (((((((15.0 * (([HOUR_0_23] + ([MINUTE] / 60.0) + ([SECOND] / 3600.0)) - [IS_DAYLIGHT_SAVING_TIME] + ((9.87 * sin(2 * (0.0172142 * ([DAY_OF_YEAR] - 81))) - 7.53 * cos((0.0172142 * ([DAY_OF_YEAR] - 81))) - 1.5 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))) / 60.0) - 12.0) + 540.0) % 360.0) - 180.0) + 360.0 - (acos(clamp((-0.0145 - (0.224951 * (0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))))) / (0.974370 * cos(asin((0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))))), -1.0, 1.0)) * 57.29578)) % 360.0) / (360.0 - 2.0 * (acos(clamp((-0.0145 - (0.224951 * (0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))))) / (0.974370 * cos(asin((0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))))), -1.0, 1.0)) * 57.29578))) * 180.0 - 90.0)" />
                         <ListConfiguration id="moon">
@@ -722,7 +744,7 @@
             <BooleanOption id="TRUE">
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Rectangle x="0" y="0" width="450" height="450">
-                        <Fill color="#00000000">
+                        <Fill color="#FFFFFFFF">
                             <RadialGradient centerX="225" centerY="225" radius="225"
                                 colors="#00000000 #00000000 #66000000 #FF000000"
                                 positions="0.0 0.95 0.985 1.0" />
