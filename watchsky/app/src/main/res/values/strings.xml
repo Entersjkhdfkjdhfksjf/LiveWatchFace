@@ -1,37 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">WatchSky</string>
+
+    <!-- Customisation Categories -->
     <string name="setting_weather">Weather</string>
-    <string name="setting_weather_desc">Shows the temperature and tints the sky for the weather.</string>
-    <string name="setting_moon">Moon phase</string>
-    <string name="setting_moon_desc">The moon\'s phase at night. Live follows the real moon.</string>
-    <string name="setting_bar">Middle bar</string>
-    <string name="setting_bar_desc">The line along the horizon: seconds, minutes or battery.</string>
-    <string name="setting_show_date">Show date</string>
-    <string name="setting_show_date_desc">Shows the day and date. Tap it to open your calendar.</string>
-    <string name="setting_shadow">Border shadow</string>
-    <string name="setting_shadow_desc">Darkens the edge of the watch face.</string>
-    <string name="opt_weather_partly">Partly cloudy</string>
+    <string name="setting_weather_desc">Sync live weather or pick a sky preset</string>
+    <string name="setting_moon">Moon Phase</string>
+    <string name="setting_moon_desc">Live lunar phase or manual override</string>
+    <string name="setting_bar">Horizon Bar</string>
+    <string name="setting_bar_desc">Progress bar along the horizon</string>
+    <string name="setting_show_date">Show Date</string>
+    <string name="setting_show_date_desc">Display date below the horizon</string>
+    <string name="setting_shadow">Border Shadow</string>
+    <string name="setting_shadow_desc">Subtle vignette around the bezel</string>
+
+    <!-- Complication Slots -->
+    <string name="slot_calendar">Calendar Event</string>
+
+    <!-- Weather Options -->
+    <string name="opt_weather_live">Live</string>
     <string name="opt_weather_off">Off</string>
     <string name="opt_weather_clear">Clear</string>
+    <string name="opt_weather_partly">Partly Cloudy</string>
     <string name="opt_weather_cloudy">Cloudy</string>
     <string name="opt_weather_fog">Fog</string>
     <string name="opt_weather_rain">Rain</string>
-    <string name="opt_weather_storm">Thunderstorm</string>
+    <string name="opt_weather_storm">Storm</string>
     <string name="opt_weather_snow">Snow</string>
+
+    <!-- Moon Phase Options -->
     <string name="opt_moon_live">Live</string>
-    <string name="opt_moon_new">New moon</string>
-    <string name="opt_moon_waxing_crescent">Waxing crescent</string>
-    <string name="opt_moon_first_quarter">First quarter</string>
-    <string name="opt_moon_waxing_gibbous">Waxing gibbous</string>
-    <string name="opt_moon_full">Full moon</string>
-    <string name="opt_moon_waning_gibbous">Waning gibbous</string>
-    <string name="opt_moon_last_quarter">Last quarter</string>
-    <string name="opt_moon_waning_crescent">Waning crescent</string>
+    <string name="opt_moon_new">New Moon</string>
+    <string name="opt_moon_waxing_crescent">Waxing Crescent</string>
+    <string name="opt_moon_first_quarter">First Quarter</string>
+    <string name="opt_moon_waxing_gibbous">Waxing Gibbous</string>
+    <string name="opt_moon_full">Full Moon</string>
+    <string name="opt_moon_waning_gibbous">Waning Gibbous</string>
+    <string name="opt_moon_last_quarter">Last Quarter</string>
+    <string name="opt_moon_waning_crescent">Waning Crescent</string>
+
+    <!-- Middle Bar Options -->
     <string name="opt_bar_seconds">Seconds</string>
     <string name="opt_bar_minutes">Minutes</string>
     <string name="opt_bar_battery">Battery</string>
     <string name="opt_bar_off">Off</string>
-    <string name="opt_layout_long">Single line</string>
-    <string name="opt_layout_curved">Curved pair</string>
+
+    <!-- Legacy layout strings retained for compatibility -->
+    <string name="opt_layout_long">Long</string>
+    <string name="opt_layout_curved">Curved</string>
 </resources>
