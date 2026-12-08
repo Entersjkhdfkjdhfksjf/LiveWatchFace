@@ -603,26 +603,26 @@
                 </PartDraw>
             </Group>
 
-            <!-- 3b. OnePlus Weather watch-centered star-trail disc (clear nights only, tap sky/moon) -->
+            <!-- 3b. OnePlus Weather watch-centered star-trail disc (clear nights only, plays once on wake) -->
             <Group name="oneplus_star_disc" x="0" y="0" width="450" height="450" alpha="0">
                 <Transform target="alpha" value="((acos(clamp((-0.0145 - (0.224468 * (0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))))) / (0.974481 * cos(asin((0.3978 * sin((0.0172142 * ([DAY_OF_YEAR] - 81))))))), -1.0, 1.0)) * 57.29578) &gt; abs((((15.0 * (([HOUR_0_23] + ([MINUTE] / 60.0) + ([SECOND] / 3600.0)) - [IS_DAYLIGHT_SAVING_TIME] + ((9.87 * sin(2 * (0.0172142 * ([DAY_OF_YEAR] - 81))) - 7.53 * cos((0.0172142 * ([DAY_OF_YEAR] - 81))) - 1.5 * sin((0.0172142 * ([DAY_OF_YEAR] - 81)))) / 60.0) + (-0.327027) - 12.0) + 540.0) % 360.0) - 180.0))) ? 0 : 255" />
                 <ListConfiguration id="weather">
                             <ListOption id="live">
                                 <PartAnimatedImage x="0" y="0" width="450" height="450" alpha="0">
                                     <Transform target="alpha" value="(![WEATHER.IS_AVAILABLE] || [WEATHER.CONDITION] == 0 || [WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8 || [WEATHER.CONDITION] == 15) ? 255 : 0" />
-                                    <AnimationController play="TAP" repeat="FALSE" loopCount="1" beforePlaying="FIRST_FRAME" afterPlaying="FIRST_FRAME" />
+                                    <AnimationController play="ON_VISIBLE" repeat="FALSE" loopCount="1" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImage resource="oneplus_trails" format="WEBP" thumbnail="oneplus_trails_thumb" />
                                 </PartAnimatedImage>
                             </ListOption>
                             <ListOption id="off">
                                 <PartAnimatedImage x="0" y="0" width="450" height="450">
-                                    <AnimationController play="TAP" repeat="FALSE" loopCount="1" beforePlaying="FIRST_FRAME" afterPlaying="FIRST_FRAME" />
+                                    <AnimationController play="ON_VISIBLE" repeat="FALSE" loopCount="1" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImage resource="oneplus_trails" format="WEBP" thumbnail="oneplus_trails_thumb" />
                                 </PartAnimatedImage>
                             </ListOption>
                             <ListOption id="clear">
                                 <PartAnimatedImage x="0" y="0" width="450" height="450">
-                                    <AnimationController play="TAP" repeat="FALSE" loopCount="1" beforePlaying="FIRST_FRAME" afterPlaying="FIRST_FRAME" />
+                                    <AnimationController play="ON_VISIBLE" repeat="FALSE" loopCount="1" resumePlayBack="FALSE" beforePlaying="FIRST_FRAME" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImage resource="oneplus_trails" format="WEBP" thumbnail="oneplus_trails_thumb" />
                                 </PartAnimatedImage>
                             </ListOption>
